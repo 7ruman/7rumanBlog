@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PISI 仿真器 · 电源完整性与信号完整性</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">PISI</div>
+    <div class="titles">
+      <h1>电源完整性 + 信号完整性 联合仿真器</h1>
+      <p class="sub">PDN 阻抗 · 通道插损 · 眼图　｜　纯解析模型，参数实时可调</p>
+    </div>
+  </div>
+  <div class="tools">
+    <label class="field"><span>预设</span>
+      <select id="preset">
+        <option value="ddr4">DDR4-3200 演示</option>
+        <option value="serdes">SerDes 12 Gbps</option>
+        <option value="pkg">封装内短通道 8 mm</option>
+      </select>
+    </label>
+    <label class="field"><span>随机种子</span>
+      <input id="seed" type="number" min="1" max="999999" value="20240921">
+    </label>
+    <button id="reseed" class="btn">重掷</button>
+    <button id="reset" class="btn ghost">恢复默认</button>
+    <span class="latency">求解 <b id="latency">—</b></span>
+  </div>
+</header>
+
+<main>
+  <aside id="controls"></aside>
+
+  <section class="charts">
+    <article class="card">
+      <div class="card-head">
+        <h2>① PDN 阻抗 |Z(f)|</h2>
+        <div class="card-actions">
+          <span class="badge" id="pdn-badge">—</span>
+          <button class="mini" data-export="pdn">PNG</button>
+        </div>
+      </div>
+      <canvas id="c-pdn"></canvas>
+      <div class="metrics" id="m-pdn"></div>
+      <p class="hint">VRM + 大容值 + 三组去耦 + 平面电容并联；Z 高于红色目标线即判超标。</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2>② 通道插损 S21</h2>
+        <div class="card-actions"><button class="mini" data-export="s21">PNG</button></div>
+      </div>
+      <canvas id="c-s21"></canvas>
+      <div class="metrics" id="m-s21"></div>
+      <p class="hint">有损传输线 ABCD 模型：趋肤损耗 ∝ √f，介质损耗 ∝ f·tanδ；50 Ω 参考。</p>
+    </article>
+
+    <article class="card eye">
+      <div class="card-head">
+        <h2>③ 眼图</h2>
+        <div class="card-actions">
+          <span class="sub-note" id="eye-sub"></span>
+          <button class="mini" data-export="eye">PNG</button>
+        </div>
+      </div>
+      <canvas id="c-eye"></canvas>
+      <div class="metrics" id="m-eye"></div>
+      <p class="hint">PRBS 级随机码流 → 通道冲激响应卷积 → RJ/DJ 抖动 + 噪声 → 按 UI 折叠、密度着色。</p>
+    </article>
+  </section>
+</main>
+
+<details class="model">
+  <summary>模型与假设（点开看公式和边界）</summary>
+  <div class="model-grid">
+    <div>
+      <h3>电源完整性</h3>
+      <p>总阻抗按导纳并联：<code>Z(f) = 1 / Σ 1/Zi(f)</code>。</p>
+      <ul>
+        <li>VRM：<code>R_vrm + jωL_vrm</code>，只建模到回路电感为止。</li>
+        <li>容值组：<code>n</code> 只并联，单只 <code>ESR + jωESL + 1/(jωC)</code>；并联不改自谐振频率，只把阻抗降为 <code>1/n</code>。</li>
+        <li>平面：<code>R_plane + jωL_plane + 1/(jωC_plane)</code>，R_plane 固定 0.3 mΩ。</li>
+        <li>目标阻抗：<code>Zt = VDD × 纹波% / 瞬态电流</code>（示例 1.2 V × 3% / 6 A = 6 mΩ）。</li>
+      </ul>
+      <p class="warn">未建模：电容 DC 偏压降容、温度特性、平面腔模共振、封装内去耦、电流频谱（只看 Z(f) 与 Zt 的比）。ESR 视为恒定，因此反谐振峰偏尖锐（Q 偏高）；实板会被平面损耗与多容值分布压低。</p>
+    </div>
+    <div>
+      <h3>信号完整性</h3>
+      <p>有损线 ABCD，源端 <code>Rs</code>、负载 <code>ZL = 端接 ∥ 接收电容</code>：</p>
+      <p><code>H = 1 / (A + B/ZL + Rs·(C + D/ZL))</code>，<code>γ = √((R′+jωL′)(G′+jωC′))</code>。</p>
+      <ul>
+        <li>R′ 按趋肤效应 ∝ √f 标定，使奈奎斯特处损耗 = 损耗/长度 × 长度。</li>
+        <li>G′ = ωC′·tanδ 计入介质损耗。</li>
+        <li>码流：NRZ + 平滑阶跃上升沿；每边沿独立 RJ（高斯）+ DJ（97 bit 周期正弦）。</li>
+        <li>折叠前用过零点估计交叉相位（等效 CDR 触发），眼图中心落在 0.5 UI。</li>
+        <li>眼高取各列 1%/99% 分位张开量；眼宽 = 中心列两侧「中电平带」连续无样本的列宽，UI 亏损 = 1 − 眼宽/UI。</li>
+      </ul>
+      <p class="warn">未建模：反射多次往返的完整场解（已由 ABCD 精确覆盖线性部分）、串扰、码型相关抖动（DDJ）、均衡与 CDR。</p>
+    </div>
+  </div>
+</details>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -67,6 +67,9 @@
   function cardHTML(p) {
     const tags = (p.tags || []).map((t) => "<span>" + esc(t) + "</span>").join("");
     const status = STATUS_LABEL[p.status] || p.status;
+    const demo = p.demo
+      ? '<a class="pc-demo" href="' + esc(p.demo) + '" target="_blank" rel="noopener">▶ 在线体验 ↗</a>'
+      : "";
 
     let clone;
     if (p.repo) {
@@ -99,6 +102,7 @@
           '<span class="status-badge status-' + p.status + '">' + status + "</span></div>" +
         '<p class="pc-desc">' + esc(p.desc) + "</p>" +
         '<div class="pc-path">' + esc(p.path) + "</div>" +
+        demo +
         clone +
         '<div class="card-tags">' + tags + "</div>" +
       "</div>"

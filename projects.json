@@ -10,6 +10,17 @@
     "status": "active"
   },
   {
+    "name": "PISI 电源完整性与信号完整性仿真器",
+    "category": "硬件设计",
+    "desc": "零依赖网页仿真器：PDN 阻抗 |Z(f)|、有损通道插损 S21、眼图，拖动滑块实时重算；内置 DDR4-3200 预设、超标频段判定与 18 项物理自检。已内置到博客 projects/pisi-sim/，可在线体验。",
+    "tags": ["HTML", "零依赖", "仿真", "电源完整性", "信号完整性", "眼图", "PI/SI"],
+    "path": "D:\\DSH Desktop\\myprjs\\pisi-sim（博客内 projects/pisi-sim/）",
+    "repo": "https://github.com/7ruman/7rumanBlog",
+    "demo": "projects/pisi-sim/index.html",
+    "private": false,
+    "status": "tool"
+  },
+  {
     "name": "myPrj 交互式 HTML 工具集",
     "category": "Web 与工具",
     "desc": "15 个零依赖交互式网页：FOC 技术树/面试库、电机学习路线、正向运动学、万向节死锁 3D、URDF 速查、具身智能仿真、量产架构等。",
