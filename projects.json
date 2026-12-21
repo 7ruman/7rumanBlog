@@ -3,201 +3,452 @@
     "name": "starry-sky 星空板 PCB",
     "category": "硬件设计",
     "desc": "PMS150G_C8725_LED「星空板」Altium 工程：原理图 + PCB + 工程文件（本地 D:\\ss，原托管于 Gitee）。",
-    "tags": ["Altium", "PCB", "原理图", "硬件"],
+    "tags": [
+      "Altium",
+      "PCB",
+      "原理图",
+      "硬件"
+    ],
     "path": "D:\\ss",
     "repo": "https://github.com/7ruman/starry-sky",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "硬件设计"
+    ],
+    "notes": {
+      "硬件设计": "Altium 原理图 + PCB 双层板，PMS150G_C8725_LED 板载电路完整工程文件。"
+    }
   },
   {
     "name": "PISI 电源完整性与信号完整性仿真器",
     "category": "硬件设计",
     "desc": "零依赖网页仿真器：PDN 阻抗 |Z(f)|、有损通道插损 S21、眼图，拖动滑块实时重算；内置 DDR4-3200 预设、超标频段判定与 18 项物理自检。已内置到博客 projects/pisi-sim/，可在线体验。",
-    "tags": ["HTML", "零依赖", "仿真", "电源完整性", "信号完整性", "眼图", "PI/SI"],
+    "tags": [
+      "HTML",
+      "零依赖",
+      "仿真",
+      "电源完整性",
+      "信号完整性",
+      "眼图",
+      "PI/SI"
+    ],
     "path": "D:\\DSH Desktop\\myprjs\\pisi-sim（博客内 projects/pisi-sim/）",
     "repo": "https://github.com/7ruman/7rumanBlog",
     "demo": "projects/pisi-sim/index.html",
     "private": false,
-    "status": "tool"
+    "status": "tool",
+    "directions": [
+      "硬件设计"
+    ],
+    "notes": {
+      "硬件设计": "PDN 阻抗 |Z(f)|、有损通道插损 S21、眼图实时仿真，DDR4-3200 预设与 18 项物理自检。"
+    }
   },
   {
     "name": "myPrj 交互式 HTML 工具集",
     "category": "Web 与工具",
     "desc": "15 个零依赖交互式网页：FOC 技术树/面试库、电机学习路线、正向运动学、万向节死锁 3D、URDF 速查、具身智能仿真、量产架构等。",
-    "tags": ["HTML", "零依赖", "FOC", "运动学", "仿真", "架构"],
+    "tags": [
+      "HTML",
+      "零依赖",
+      "FOC",
+      "运动学",
+      "仿真",
+      "架构"
+    ],
     "path": "C:\\Users\\Administrator\\Desktop\\myPrj",
     "repo": "https://github.com/7ruman/myPrj",
     "private": true,
-    "status": "tool"
+    "status": "tool",
+    "directions": [
+      "电机",
+      "机械臂"
+    ],
+    "notes": {
+      "电机": "FOC 技术树与面试库、电机学习路线、参数计算网页，零依赖可离线打开。",
+      "机械臂": "正向运动学、万向节死锁 3D 演示、URDF 速查。"
+    }
   },
   {
     "name": "L1 机器人代码库",
     "category": "机器人系统",
     "desc": "l1_max_release-1.2.0 整机代码库；含 xArm CAN / ROS2 / teleop SDK 与 Jetson CUDA 推理环境（CUDA/torch 安装包已排除，需自行重装）。",
-    "tags": ["C++", "ROS2", "xArm", "Jetson", "CUDA"],
+    "tags": [
+      "C++",
+      "ROS2",
+      "xArm",
+      "Jetson",
+      "CUDA"
+    ],
     "path": "D:\\PrjBot\\L1_max",
     "repo": "https://github.com/7ruman/l1-max",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "机器人整机",
+      "机械臂",
+      "视觉"
+    ],
+    "notes": {
+      "机器人整机": "l1_max_release-1.2.0 整机代码库，xArm CAN / ROS2 / teleop SDK 与 Jetson CUDA 推理环境。",
+      "机械臂": "xArm 六轴机械臂 CAN 控制与 ROS2 驱动、遥操作 SDK。",
+      "视觉": "Jetson CUDA 推理环境，视觉感知与抓取链路部署。"
+    }
   },
   {
     "name": "STM32+ROS 量产机器人",
     "category": "机器人系统",
     "desc": "量产架构方案 A：轮式底盘 + 7-DOF 仿生上肢 + 灵巧手 + 滑轨立柱 + 快换板，处于架构与选型收敛阶段。",
-    "tags": ["STM32", "ROS2", "FreeRTOS", "机械臂"],
+    "tags": [
+      "STM32",
+      "ROS2",
+      "FreeRTOS",
+      "机械臂"
+    ],
     "path": "D:\\STM32_ROS",
     "repo": "https://github.com/7ruman/stm32-ros",
     "private": true,
-    "status": "planning"
+    "status": "planning",
+    "directions": [
+      "机器人整机",
+      "嵌入式",
+      "机械臂",
+      "导航"
+    ],
+    "notes": {
+      "机器人整机": "量产架构方案 A：轮式底盘 + 7-DOF 仿生上肢 + 灵巧手 + 滑轨立柱 + 快换板。",
+      "嵌入式": "STM32 下位机 + ROS 2 上位机双端架构，FreeRTOS 实时控制。",
+      "机械臂": "7-DOF 仿生上肢与灵巧手，关节模组选型与运动链设计。",
+      "导航": "轮式底盘差速/舵轮方案，ROS 2 导航栈。"
+    }
   },
   {
     "name": "xlerobot",
     "category": "机器人系统",
     "desc": "xlerobot（SO-100 类）机械臂的仿真描述文件（SDFormat）与训练数据管线。",
-    "tags": ["ROS2", "SDFormat", "Python", "Lerobot"],
+    "tags": [
+      "ROS2",
+      "SDFormat",
+      "Python",
+      "Lerobot"
+    ],
     "path": "D:\\xlerobot_sdf\\xlerobot",
     "repo": "https://github.com/7ruman/xlerobot-sdf",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "机械臂",
+      "机器学习"
+    ],
+    "notes": {
+      "机械臂": "SO-100 类机械臂 SDFormat 仿真描述与 URDF 建模。",
+      "机器学习": "训练数据管线（Lerobot），示教数据采集与格式转换。"
+    }
   },
   {
     "name": "工厂机器人产线",
     "category": "机器人系统",
     "desc": "Jetson + xArm 双臂 + 胸相机 D435 工厂产线；左臂抓取链路 sku_detector → grasp_pose → grasp_executor。本机未找到该目录，暂未推送。",
-    "tags": ["Jetson", "xArm", "D435", "ROS2", "视觉抓取"],
+    "tags": [
+      "Jetson",
+      "xArm",
+      "D435",
+      "ROS2",
+      "视觉抓取"
+    ],
     "path": "C:\\Users\\Administrator\\未来动力L1\\我的\\factory_ws",
     "repo": "",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "机器人整机",
+      "视觉",
+      "机械臂"
+    ],
+    "notes": {
+      "机器人整机": "Jetson + xArm 双臂 + D435 胸相机与产线集成。",
+      "视觉": "左臂抓取链路 sku_detector → grasp_pose → grasp_executor。",
+      "机械臂": "双臂协调控制、抓取执行器与轨迹规划。"
+    }
   },
   {
     "name": "OHand 灵巧手 SDK",
     "category": "机器人系统",
     "desc": "OYMotion OHand 控制 SDK（头文件 + 静态库 + 示例）与 roh_gen2 固件。",
-    "tags": ["C/C++", "SDK", "灵巧手", "OYMotion"],
+    "tags": [
+      "C/C++",
+      "SDK",
+      "灵巧手",
+      "OYMotion"
+    ],
     "path": "D:\\BotPrj\\Oymotion",
     "repo": "https://github.com/7ruman/ohand-sdk",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "机械臂",
+      "嵌入式"
+    ],
+    "notes": {
+      "机械臂": "OYMotion OHand 灵巧手控制 SDK（头文件 + 静态库 + 示例）与 roh_gen2 固件。",
+      "嵌入式": "roh_gen2 固件与灵巧手通信协议实现。"
+    }
   },
   {
     "name": "FOC 文档库",
     "category": "电机与控制",
     "desc": "36 个主模型 + 49 个算法文件的双版本（MATLAB Function + Simulink 基础库）FOC 文档库，以 sanity_check.m 验证为准。",
-    "tags": ["MATLAB", "Simulink", "FOC", "PMSM", "BLDC"],
+    "tags": [
+      "MATLAB",
+      "Simulink",
+      "FOC",
+      "PMSM",
+      "BLDC"
+    ],
     "path": "D:\\PrjBot\\foc",
     "repo": "https://github.com/7ruman/foc",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "电机"
+    ],
+    "notes": {
+      "电机": "FOC 磁场定向控制资料库：PMSM/BLDC 数学模型、Simulink 仿真与参数整定方法。"
+    }
   },
   {
     "name": "EtherCAT 主站移植",
     "category": "电机与控制",
     "desc": "SOEM EtherCAT 主站移植到 STM32H743（NUCLEO-H743ZI + EK1100/EL2024/EL1014 已跑通）。源码以 7z 归档于 ethercat-master 仓库。",
-    "tags": ["SOEM", "STM32H743", "EtherCAT", "FreeRTOS"],
+    "tags": [
+      "SOEM",
+      "STM32H743",
+      "EtherCAT",
+      "FreeRTOS"
+    ],
     "path": "D:\\BotPrj",
     "repo": "https://github.com/7ruman/ethercat-master",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "电机",
+      "嵌入式"
+    ],
+    "notes": {
+      "电机": "SOEM 主站移植到 STM32H743，EtherCAT 伺服驱动器通信与 PDO 映射。",
+      "嵌入式": "STM32H743 + FreeRTOS 下的 EtherCAT 主站，实时任务与网络中断。"
+    }
   },
   {
     "name": "HJ50 通用 ECU + 上位机",
     "category": "嵌入式 ECU",
     "desc": "通用 ECU 程序 + 多协议通信（422 / 485 / IO）与上位机软件，含统一协议与版本管理。已含 dll 与硬件设计文件（完整复制）。",
-    "tags": ["ECU", "C", "422/485/CAN", "上位机"],
+    "tags": [
+      "ECU",
+      "C",
+      "422/485/CAN",
+      "上位机"
+    ],
     "path": "D:\\Prjs\\HJ50",
     "repo": "https://github.com/7ruman/hj50",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "嵌入式"
+    ],
+    "notes": {
+      "嵌入式": "HJ50 通用 ECU 固件（C），422/485/CAN 多总线，配套上位机监控。"
+    }
   },
   {
     "name": "STM32 ECU Demo",
     "category": "嵌入式 ECU",
     "desc": "CubeMX + Keil MDK-ARM 的 STM32 ECU 示例工程，含 BSP / 驱动 / ECU_App 分层结构。",
-    "tags": ["STM32", "CubeMX", "Keil MDK", "ECU"],
+    "tags": [
+      "STM32",
+      "CubeMX",
+      "Keil MDK",
+      "ECU"
+    ],
     "path": "D:\\Prjs\\multi_demo",
     "repo": "https://github.com/7ruman/stm32-ecu-demo",
     "private": true,
-    "status": "demo"
+    "status": "demo",
+    "directions": [
+      "嵌入式"
+    ],
+    "notes": {
+      "嵌入式": "STM32 ECU 示例：CubeMX 工程、Keil MDK 构建、基础通信与控制。"
+    }
   },
   {
     "name": "Ori 通用 ECU 变体",
     "category": "嵌入式 ECU",
     "desc": "通用 ECU 多版本 / 扩展板工程（Multi_ori、通用扩展板）。",
-    "tags": ["ECU", "C", "扩展板"],
+    "tags": [
+      "ECU",
+      "C",
+      "扩展板"
+    ],
     "path": "D:\\Prjs\\Ori",
     "repo": "https://github.com/7ruman/ori-ecu",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "嵌入式"
+    ],
+    "notes": {
+      "嵌入式": "Ori 通用 ECU 扩展板变体：ECU 固件移植与硬件适配。"
+    }
   },
   {
     "name": "Trumanflow",
     "category": "AI 智能体",
     "desc": "Trumanflow 智能体框架：app + agent tools + 文档，支持多 agent 编排。",
-    "tags": ["Python", "AI Agent", "框架"],
+    "tags": [
+      "Python",
+      "AI Agent",
+      "框架"
+    ],
     "path": "D:\\Trumanflow",
     "repo": "https://github.com/7ruman/trumanflow",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "大模型",
+      "AI Agent"
+    ],
+    "notes": {
+      "大模型": "AI Agent 框架，LLM 编排与多步任务执行。",
+      "AI Agent": "Python Agent 框架：工具注册、上下文管理与可扩展工作流。"
+    }
   },
   {
     "name": "hyFlow AI 任务分解",
     "category": "AI 智能体",
     "desc": "hyFlow 分配给临时 agent 的默认工作区与任务分解配置（worktree 分支管理）。",
-    "tags": ["AI", "工作流", "分解"],
+    "tags": [
+      "AI",
+      "工作流",
+      "分解"
+    ],
     "path": "C:\\Users\\Administrator\\hyflow-ai-decompose",
     "repo": "https://github.com/7ruman/hyflow",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "AI Agent",
+      "大模型"
+    ],
+    "notes": {
+      "AI Agent": "AI 工作流任务分解：把自然语言目标拆成可执行步骤。",
+      "大模型": "基于 LLM 的任务规划与步骤生成。"
+    }
   },
   {
     "name": "EtherCAT 代码生成器",
     "category": "Web 与工具",
     "desc": "单文件零依赖深色主题工具，自动生成 SOEM EtherCAT 移植代码。",
-    "tags": ["HTML", "零依赖", "工具", "EtherCAT"],
+    "tags": [
+      "HTML",
+      "零依赖",
+      "工具",
+      "EtherCAT"
+    ],
     "path": "my-blog 工具 / ecat_port_tool.html",
     "repo": "https://github.com/7ruman/ecat-tools",
     "private": true,
-    "status": "tool"
+    "status": "tool",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": "零依赖 HTML 工具：按配置生成 EtherCAT 通信代码。",
+      "电机": "EtherCAT 从站对象字典与 PDO 映射代码生成。"
+    }
   },
   {
     "name": "Keil 集成器",
     "category": "Web 与工具",
     "desc": "单文件工具，自动把生成的源文件并入 Keil .uvprojx 工程。",
-    "tags": ["HTML", "零依赖", "工具", "Keil"],
+    "tags": [
+      "HTML",
+      "零依赖",
+      "工具",
+      "Keil"
+    ],
     "path": "my-blog 工具 / keil_ecat_integrator.html",
     "repo": "https://github.com/7ruman/ecat-tools",
     "private": true,
-    "status": "tool"
+    "status": "tool",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": "零依赖 HTML 工具：Keil 工程配置与构建流程集成。",
+      "嵌入式": "Keil MDK 工程管理与 STM32 编译工具链配置。"
+    }
   },
   {
     "name": "HF 周报工具",
     "category": "Web 与工具",
     "desc": "基于 Electron 的周报工具：开发版完整源码，负责人版便携 exe（无需 Node）。",
-    "tags": ["Electron", "Node.js", "桌面应用"],
+    "tags": [
+      "Electron",
+      "Node.js",
+      "桌面应用"
+    ],
     "path": "D:\\Prjs\\HF",
     "repo": "https://github.com/7ruman/hf-weekly",
     "private": true,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": "Electron + Node.js 桌面应用：周报自动汇总与格式化输出。"
+    }
   },
   {
     "name": "钉钉 H5 微应用",
     "category": "Web 与工具",
     "desc": "钉钉企业微应用 H5 教程工程（后端 + index.html 首页）。",
-    "tags": ["Java", "H5", "DingTalk", "微应用"],
+    "tags": [
+      "Java",
+      "H5",
+      "DingTalk",
+      "微应用"
+    ],
     "path": "D:\\Ding_prjs\\h5_demo",
     "repo": "https://github.com/7ruman/h5-demo",
     "private": true,
-    "status": "demo"
+    "status": "demo",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": "Java + H5 钉钉微应用：审批流对接与消息通知。"
+    }
   },
   {
     "name": "7rumanBlog 博客",
     "category": "博客",
     "desc": "你正在看的这个博客：Markdown 驱动、零依赖、含交互机器人 hero，部署于 GitHub Pages。",
-    "tags": ["静态站", "Markdown", "零依赖"],
+    "tags": [
+      "静态站",
+      "Markdown",
+      "零依赖"
+    ],
     "path": "本仓库 (my-blog)",
     "repo": "https://github.com/7ruman/7rumanBlog",
     "private": false,
-    "status": "active"
+    "status": "active",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": "Markdown 驱动、零依赖静态站点：文章系统 + 项目集 + 3D 机器人展示。"
+    }
   }
 ]

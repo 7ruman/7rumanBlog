@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>项目 · 7ruman的技术博客</title>
 <meta name="description" content="7ruman 的工程项目集 —— 机器人 / 电机控制 / EtherCAT / AI 智能体 / 嵌入式" />
-<link rel="stylesheet" href="assets/css/style.css?v=9" />
+<link rel="stylesheet" href="assets/css/style.css?v=10" />
 </head>
 <body>
 <header class="site-header">
@@ -54,10 +54,19 @@
     </div>
     <span id="proj-count" class="proj-count"></span>
   </div>
+  <div id="proj-dirs" class="dirs"></div>
   <div id="proj-tags" class="tags"></div>
 
   <section id="projects" class="projects"><!-- rendered by projects.js --></section>
   <p id="proj-empty" class="empty-tip" hidden>没有匹配的项目。</p>
+
+  <div id="pick-bar" class="pick-bar" hidden>
+    <span class="pick-info">已选 <b id="pick-count">0</b> 个项目</span>
+    <span class="pick-dirs" id="pick-dirs">还未选方向</span>
+    <button class="pick-btn" onclick="buildResume()">生成简历</button>
+    <button class="pick-clear" onclick="(function(){document.querySelectorAll('.pick-box').forEach(function(c){c.checked=false;});location.reload();})()">清空</button>
+  </div>
+  <div id="pick-dirbar" class="dirbar" hidden></div>
 </main>
 
 <footer class="site-footer">
@@ -68,6 +77,6 @@
 </footer>
 
 <script src="assets/js/brandbot.js?v=8"></script>
-<script src="assets/js/projects.js?v=9"></script>
+<script src="assets/js/projects.js?v=10"></script>
 </body>
 </html>

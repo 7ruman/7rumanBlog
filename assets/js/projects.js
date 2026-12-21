@@ -18,16 +18,93 @@
   const CAT_ORDER = ["机器人系统", "电机与控制", "嵌入式 ECU", "硬件设计", "AI 智能体", "Web 与工具", "博客"];
   const STATUS_LABEL = { active: "进行中", planning: "规划中", demo: "示例", tool: "工具" };
 
+  // 方向筛选（按 directions 字段，而不是 project.tags —— tags 是技术栈）
+  const DIR_ORDER = ["机器人整机", "嵌入式", "导航", "机械臂", "电机", "视觉", "机器学习", "大模型", "AI Agent", "硬件设计", "工具"];
+  const DIR_BLURB = {
+    "机器人整机": "整机软硬件一体化交付",
+    "嵌入式": "STM32 / RTOS / 总线",
+    "导航": "SLAM / Nav2 / 定位融合",
+    "机械臂": "运动学 / 轨迹 / 抓取",
+    "电机": "FOC / 驱动 / EtherCAT",
+    "视觉": "检测 / 分割 / 抓取视觉",
+    "机器学习": "训练 / 部署 / 评测",
+    "大模型": "RAG / 微调 / 推理",
+    "AI Agent": "工具调用 / 任务分解",
+    "硬件设计": "原理图 / PCB / 仿真",
+    "工具": "自动化 / 工程效率",
+  };
+
   let projects = [];
   let activeTag = null;
+  let activeDir = null;
   let query = "";
+  let picked = new Set();          // 被勾选的项目（按 name）
 
-  fetch("projects.json")
-    .then((r) => r.json())
-    .then((data) => { projects = data; renderTags(); render(); })
-    .catch((err) => {
-      $("#projects").innerHTML = '<p class="empty-tip">加载项目列表失败：' + err.message + "</p>";
-    });
+  // ---- 加载项目数据：http(s) 下用 fetch；file:// 双击打开时 fetch 会被浏览器
+  // 的 CORS 拦掉（页面上会一片空白），所以降级成 <script> 加载预生成的 projects.js 数据。
+  function loadProjects() {
+    const done = (data) => {
+      projects = data;
+      renderTags(); renderDirs(); render(); renderDirPicker(); updateBar();
+    };
+    if (location.protocol === "file:") {
+      // 先看有没有内联数据（projects-data.js）
+      if (window.__PROJECTS__) { done(window.__PROJECTS__); return; }
+      const s = document.createElement("script");
+      s.src = "projects-data.js";
+      s.onload = () => {
+        if (window.__PROJECTS__) done(window.__PROJECTS__);
+        else showLoadError("projects-data.js 里没有数据");
+      };
+      s.onerror = () => showLoadError(
+        "本地打开时读不到 projects.json。\n" +
+        "请用本地服务器打开（比如在仓库目录运行 npx serve），\n" +
+        "或者运行 tools/gen-projects-data.mjs 生成 projects-data.js 后重试。");
+      document.head.appendChild(s);
+      return;
+    }
+    fetch("projects.json")
+      .then((r) => r.json())
+      .then(done)
+      .catch((err) => showLoadError(err.message));
+  }
+
+  function showLoadError(msg) {
+    const box = $("#projects");
+    if (box) {
+      box.innerHTML =
+        '<div class="empty-tip" style="white-space:pre-line;line-height:1.8">' +
+        esc("加载项目列表失败：" + msg) + "</div>";
+    }
+  }
+
+  loadProjects();
+
+  // ---- 方向筛选（点一下只看该方向的项目，再点取消） ----
+  function renderDirs() {
+    const box = $("#proj-dirs");
+    if (!box) return;
+    const counts = {};
+    projects.forEach((p) => (p.directions || []).forEach((d) => {
+      counts[d] = (counts[d] || 0) + 1;
+    }));
+    const dirs = DIR_ORDER.filter((d) => counts[d]);
+    box.innerHTML =
+      '<span class="dir-label">看方向：</span>' +
+      '<button class="dir-chip on" data-dir="">全部</button>' +
+      dirs.map((d) =>
+        '<button class="dir-chip" data-dir="' + esc(d) + '">' +
+        esc(d) + " <b>" + counts[d] + "</b></button>").join("");
+    box.onclick = (e) => {
+      const b = e.target.closest(".dir-chip");
+      if (!b) return;
+      activeDir = b.getAttribute("data-dir") || null;
+      box.querySelectorAll(".dir-chip").forEach((x) => {
+        x.classList.toggle("on", (x.getAttribute("data-dir") || "") === (activeDir || ""));
+      });
+      render();
+    };
+  }
 
   function renderTags() {
     const allTags = [...new Set(projects.flatMap((p) => p.tags || []))].sort();
@@ -46,9 +123,10 @@
     const q = query.trim().toLowerCase();
     const filtered = projects.filter((p) => {
       const tagOk = !activeTag || (p.tags || []).includes(activeTag);
-      const hay = (p.name + p.desc + (p.tags || []).join(" ") + p.path).toLowerCase();
+      const dirOk = !activeDir || (p.directions || []).includes(activeDir);
+      const hay = (p.name + p.desc + (p.tags || []).join(" ") + (p.directions || []).join(" ") + p.path).toLowerCase();
       const qOk = !q || hay.includes(q);
-      return tagOk && qOk;
+      return tagOk && dirOk && qOk;
     });
 
     $("#proj-count").textContent = "共 " + filtered.length + " / " + projects.length + " 个项目";
@@ -96,12 +174,18 @@
       clone = '<div class="pc-clone"><div class="pc-hint muted">未推送云端（仅本机存放）</div></div>';
     }
 
+    const dirs = (p.directions || []).map((d) => '<span class="dir-tag">' + esc(d) + "</span>").join("");
+    const checked = picked.has(p.name) ? " checked" : "";
+
     return (
-      '<div class="proj-card">' +
+      '<div class="proj-card' + (picked.has(p.name) ? " picked" : "") + '" data-name="' + esc(p.name) + '">' +
+        '<label class="pc-pick"><input type="checkbox" class="pick-box" data-pick="' + esc(p.name) + '"' + checked + '>' +
+          '<span class="pick-mark">选</span></label>' +
         '<div class="pc-head"><h3>' + esc(p.name) + "</h3>" +
           '<span class="status-badge status-' + p.status + '">' + status + "</span></div>" +
         '<p class="pc-desc">' + esc(p.desc) + "</p>" +
         '<div class="pc-path">' + esc(p.path) + "</div>" +
+        (dirs ? '<div class="pc-dirs">' + dirs + "</div>" : "") +
         demo +
         clone +
         '<div class="card-tags">' + tags + "</div>" +
@@ -143,4 +227,165 @@
   }
 
   $("#proj-search").addEventListener("input", (e) => { query = e.target.value; render(); });
+
+  // ============ 勾选项目 → 生成简历 ============
+  // 勾选（picker）用事件委托，因为卡片会重渲染
+  $("#projects").addEventListener("change", (e) => {
+    const cb = e.target.closest(".pick-box");
+    if (!cb) return;
+    const name = cb.getAttribute("data-pick");
+    if (cb.checked) picked.add(name); else picked.delete(name);
+    const card = cb.closest(".proj-card");
+    if (card) card.classList.toggle("picked", cb.checked);
+    updateBar();
+  });
+
+  function updateBar() {
+    const bar = $("#pick-bar");
+    if (!bar) return;
+    const n = picked.size;
+    bar.hidden = n === 0;
+    const num = $("#pick-count");
+    if (num) num.textContent = n;
+    const dirbar = $("#pick-dirbar");
+    if (dirbar) dirbar.hidden = n === 0;
+    // 提示已经选了什么方向
+    const dirs = new Set();
+    projects.forEach((p) => { if (picked.has(p.name)) (p.directions || []).forEach((d) => dirs.add(d)); });
+    // 优先用用户手动选的方向（如果有），否则用勾选项目的方向
+    const manual = window.__pickedDirs && window.__pickedDirs.size ? [...window.__pickedDirs] : [];
+    const show = manual.length ? manual : [...dirs];
+    const dn = $("#pick-dirs");
+    if (dn) dn.textContent = show.length ? "方向：" + show.join(" · ") : "还未选方向";
+  }
+
+  // ---- 手动选方向（点一下加入/取消；顺序决定简历里谁在前） ----
+  function renderDirPicker() {
+    const box = $("#pick-dirbar");
+    if (!box) return;
+    const all = [...new Set(projects.flatMap((p) => p.directions || []))]
+      .filter((d) => DIR_ORDER.includes(d))
+      .sort((a, b) => DIR_ORDER.indexOf(a) - DIR_ORDER.indexOf(b));
+    if (!all.length) { box.hidden = true; return; }
+    if (!window.__pickedDirs) window.__pickedDirs = new Set();
+    box.innerHTML =
+      '<span class="dir-label">简历方向（可多选，选几个就重点讲几个）：</span>' +
+      all.map((d) =>
+        '<button class="dir-pick' + (window.__pickedDirs.has(d) ? " on" : "") +
+        '" data-pickdir="' + esc(d) + '">' + esc(d) + "</button>").join("");
+    box.onclick = (e) => {
+      const b = e.target.closest(".dir-pick");
+      if (!b) return;
+      const d = b.getAttribute("data-pickdir");
+      if (window.__pickedDirs.has(d)) window.__pickedDirs.delete(d); else window.__pickedDirs.add(d);
+      b.classList.toggle("on", window.__pickedDirs.has(d));
+      updateBar();
+    };
+  }
+
+  // 生成简历（打开新窗口，浏览器里 file:// 也能用，不依赖网络）
+  function buildResume() {
+    const sel = projects.filter((p) => picked.has(p.name));
+    if (!sel.length) return;
+    // 方向：优先用用户手动勾选的方向；没手动选就用勾选项目的方向并集
+    const dirs = new Set();
+    if (window.__pickedDirs && window.__pickedDirs.size) {
+      window.__pickedDirs.forEach((d) => dirs.add(d));
+    } else {
+      sel.forEach((p) => (p.directions || []).forEach((d) => dirs.add(d)));
+    }
+    const now = new Date();
+    const dateStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+
+    const DIR_LINES = {
+      "机器人整机": "负责机器人整机软硬件一体化：结构·电气·嵌入式·导航·视觉·调度全链路自研并量产落地。",
+      "嵌入式": "负责 STM32 固件与实时系统：FreeRTOS 任务调度、外设驱动、总线通信与安全降级。",
+      "导航": "负责机器人自主导航：SLAM 建图与重定位、Nav2 规划控制、多传感器融合与真机调参。",
+      "机械臂": "负责机械臂运动控制：运动学求解、轨迹规划、伺服控制、精度标定与抓取集成。",
+      "电机": "负责电机驱动与电感控制：FOC/SVPWM、电流环、伺服驱动、EtherCAT 主站与参数整定。",
+      "视觉": "负责 3D 视觉与抓取：检测分割、点云处理、位姿估计与抓取成功率评测。",
+      "机器学习": "负责模型训练与端侧部署：PyTorch 训练、数据标注、量化与 TensorRT 推理。",
+      "大模型": "负责大模型应用：RAG 检索增强、微调、评测与端侧量化。",
+      "AI Agent": "负责 AI Agent：工具调用、任务分解、工作流编排与自动化执行。",
+      "硬件设计": "负责板级硬件设计：原理图、PCB、电源完整性与信号完整性仿真。",
+      "工具": "负责工程效率工具：自动化流水线、代码生成与桌面应用。",
+    };
+
+    const esc2 = (s) => String(s == null ? "" : s).replace(/[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // 高亮：方向被选中的项目，优先展示该方向的「重点描述」（notes）
+    // 勾了「电机」→ 每个项目的第一句就讲电机那部分，而不是泛泛的项目介绍
+    // 高亮：方向被选中的项目，优先展示该方向的「重点描述」（notes）
+    // 勾了「电机」→ 每个项目的第一句就讲电机那部分，而不是泛泛的项目介绍
+    const selectedDirs = dirs;
+    const items = sel.map((p, i) => {
+      const hitDirs = (p.directions || []).filter((d) => selectedDirs.has(d));
+      const notesText = hitDirs.map((d) => (p.notes || {})[d]).filter(Boolean);
+      const d = (p.directions || []).map((x) =>
+        '<span class="tag' + (selectedDirs.has(x) ? " on" : "") + '">' + esc2(x) + "</span>").join("");
+      const t = (p.tags || []).map((x) => "<span class=\"tag2\">" + esc2(x) + "</span>").join("");
+      // 重点段（按选中方向）+ 原描述兜底
+      const focus = notesText.length
+        ? '<ul class="focus">' + notesText.map((x) => "<li>" + esc2(x) + "</li>").join("") + "</ul>"
+        : "";
+      const desc = hitDirs.length
+        ? '<p class="desc muted">' + esc2(p.desc) + "</p>"
+        : '<p class="desc">' + esc2(p.desc) + "</p>";
+      return (
+        '<div class="proj">' +
+          '<div class="proj-h"><span class="idx">' + (i + 1) + "</span>" +
+            '<h3>' + esc2(p.name) + "</h3>" +
+            '<span class="cat">' + esc2(p.category) + "</span></div>" +
+          focus +
+          desc +
+          '<div class="tags">' + d + t + "</div>" +
+          (p.repo ? '<div class="repo">仓库：' + esc2(p.repo) + "</div>" : "") +
+        "</div>"
+      );
+    }).join("");
+
+    const dirLine = [...dirs].map((d) => DIR_LINES[d]).filter(Boolean).join(" ");
+
+    const html =
+      '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">' +
+      "<title>项目简历</title><style>" +
+      "@page{size:A4;margin:14mm}*{box-sizing:border-box}" +
+      "body{font:14px/1.7 -apple-system,\"Segoe UI\",\"Microsoft YaHei\",sans-serif;color:#1b2436;margin:0;padding:18px 22px;max-width:820px}" +
+      "h1{font-size:22px;margin:0 0 4px}" +
+      ".meta{color:#78818f;font-size:12.5px;margin-bottom:14px}" +
+      ".dirline{background:#f3f7ff;border:1px solid #dbe6f7;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;line-height:1.7}" +
+      ".dirline b{color:#1f3864}" +
+      ".proj{border:1px solid #e2e7f0;border-radius:8px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid}" +
+      ".proj-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}" +
+      ".idx{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#1a5fb4;color:#fff;font-size:12px;align-items:center;justify-content:center;flex-shrink:0}" +
+      ".proj-h h3{font-size:15px;margin:0}" +
+      ".cat{font-size:11.5px;color:#78818f;background:#eef1f7;border-radius:999px;padding:1px 8px}" +
+      ".desc{margin:0 0 7px;font-size:13.5px;color:#333}" +
+      ".tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}" +
+      ".tag{font-size:11px;background:#eef1f7;color:#667;border-radius:4px;padding:1px 7px}" +
+      ".tag.on{background:#1a5fb4;color:#fff}" +
+      ".focus{margin:0 0 7px;padding-left:18px;font-size:13px;line-height:1.75}" +
+      ".focus li{margin-bottom:2px}" +
+      ".desc.muted{color:#78818f;font-size:12.5px}" +
+      ".tag2{font-size:11px;background:#f0f2f6;color:#667;border-radius:4px;padding:1px 7px}" +
+      ".repo{font-size:11.5px;color:#778;font-family:ui-monospace,Consolas,monospace;word-break:break-all}" +
+      ".print-btn{position:fixed;top:14px;right:16px;padding:8px 16px;border:0;border-radius:8px;background:#1a5fb4;color:#fff;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(26,95,180,.3)}" +
+      "@media print{.print-btn{display:none}body{padding:0}}" +
+      "</style></head><body>" +
+      '<button class="print-btn" onclick="window.print()">打印 / 另存为 PDF</button>' +
+      "<h1>项目简历</h1>" +
+      '<div class="meta">7ruman ｜ 项目 ' + sel.length + " 个 ｜ 导出日期 " + dateStr + "</div>" +
+      (dirLine ? '<div class="dirline"><b>方向：</b>' + esc2([...dirs].join(" · ")) + "<br>" + esc2(dirLine) + "</div>" : "") +
+      items +
+      "</body></html>";
+
+    const w = window.open("", "_blank");
+    if (!w) { alert("浏览器拦截了新窗口，请允许弹窗后重试"); return; }
+    w.document.write(html);
+    w.document.close();
+  }
+
+  window.buildResume = buildResume;
+  window.updateBar = updateBar;
 })();

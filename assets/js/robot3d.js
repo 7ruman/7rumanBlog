@@ -105,7 +105,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-    camera.position.set(0, 0, 6.2);
+    camera.position.set(0, 0, 8.2);
 
     /* ---------- 用线条构建零件（主线 + 微弱光晕） ---------- */
     const mats = []; // { mat, role } 供主题联动
@@ -310,10 +310,14 @@
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function resize() {
-      const w = window.innerWidth, h = window.innerHeight;
+      // 画布改为填充 Hero 右侧舞台，而不是整屏
+      const w = canvas.clientWidth || canvas.parentElement.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || canvas.parentElement.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.position.z = w < 640 ? 9.6 : (w < 1024 ? 7.9 : 6.8);
+      const aspect = w / Math.max(h, 1);
+      camera.aspect = aspect;
+      // 竖向构图：让头盔到躯干完整落在舞台内；窄屏自动拉远
+      camera.position.z = 8.2 * Math.max(1, 0.78 / aspect) * (w < 640 ? 1.06 : 1);
       camera.updateProjectionMatrix();
     }
     window.addEventListener("resize", resize);
@@ -343,7 +347,7 @@
       eyeL.position.y = eyeR.position.y = 0.11 - py * 0.04;
 
       camera.position.x = px * 0.32;
-      camera.lookAt(0, -0.8, 0);
+      camera.lookAt(0, -1.15, 0);
 
       renderer.render(scene, camera);
     }
