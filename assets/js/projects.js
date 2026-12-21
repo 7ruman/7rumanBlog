@@ -81,6 +81,7 @@
   loadProjects();
 
   // ---- 方向筛选（点一下只看该方向的项目，再点取消） ----
+  // 勾选动画来自 Lucian #019（勾从左侧滑出 + 选中反白），数量来自 #292 的滚动计数
   function renderDirs() {
     const box = $("#proj-dirs");
     if (!box) return;
@@ -91,16 +92,21 @@
     const dirs = DIR_ORDER.filter((d) => counts[d]);
     box.innerHTML =
       '<span class="dir-label">看方向：</span>' +
-      '<button class="dir-chip on" data-dir="">全部</button>' +
+      '<button class="lux-chip on" data-dir="" aria-pressed="true">' +
+        '<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4"/></svg></i>' +
+        "全部</button>" +
       dirs.map((d) =>
-        '<button class="dir-chip" data-dir="' + esc(d) + '">' +
-        esc(d) + " <b>" + counts[d] + "</b></button>").join("");
+        '<button class="lux-chip" data-dir="' + esc(d) + '" aria-pressed="false">' +
+        '<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4"/></svg></i>' +
+        esc(d) + ' <b class="lux-n">' + counts[d] + "</b></button>").join("");
     box.onclick = (e) => {
-      const b = e.target.closest(".dir-chip");
+      const b = e.target.closest(".lux-chip");
       if (!b) return;
       activeDir = b.getAttribute("data-dir") || null;
-      box.querySelectorAll(".dir-chip").forEach((x) => {
-        x.classList.toggle("on", (x.getAttribute("data-dir") || "") === (activeDir || ""));
+      box.querySelectorAll(".lux-chip").forEach((x) => {
+        const on = (x.getAttribute("data-dir") || "") === (activeDir || "");
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", String(on));
       });
       render();
     };
@@ -178,7 +184,7 @@
     const checked = picked.has(p.name) ? " checked" : "";
 
     return (
-      '<div class="proj-card' + (picked.has(p.name) ? " picked" : "") + '" data-name="' + esc(p.name) + '">' +
+      '<div class="proj-card lux-glow' + (picked.has(p.name) ? " picked" : "") + '" data-name="' + esc(p.name) + '">' +
         '<label class="pc-pick"><input type="checkbox" class="pick-box" data-pick="' + esc(p.name) + '"' + checked + '>' +
           '<span class="pick-mark">选</span></label>' +
         '<div class="pc-head"><h3>' + esc(p.name) + "</h3>" +
@@ -239,6 +245,40 @@
     if (card) card.classList.toggle("picked", cb.checked);
     updateBar();
   });
+
+  // ---- 指针光晕（Lucian #228）：光斑跟着鼠标在卡片边缘走 ----
+  // 用事件委托挂在容器上，卡片重渲染后仍然有效。
+  (function glow() {
+    const box = $("#projects");
+    if (!box) return;
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0, last = 0;
+    const p = { x: -500, y: -500 };
+    let o = 0, oT = 0;
+    function apply() {
+      const cards = box.querySelectorAll(".lux-glow");
+      Array.prototype.forEach.call(cards, (el) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--cx", (p.x - r.left).toFixed(1) + "px");
+        el.style.setProperty("--cy", (p.y - r.top).toFixed(1) + "px");
+        el.style.setProperty("--o", o.toFixed(3));
+      });
+    }
+    function frame(now) {
+      raf = 0;
+      if (!box.isConnected) return;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      o += (oT - o) * (rm ? 1 : Math.min(1, dt * (oT ? 8 : 2.5)));
+      apply();
+      if (Math.abs(oT - o) > 0.005) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    box.addEventListener("pointermove", (e) => {
+      p.x = e.clientX; p.y = e.clientY; oT = 1; apply(); kick();
+    });
+    box.addEventListener("pointerleave", () => { oT = 0; kick(); });
+  })();
 
   function updateBar() {
     const bar = $("#pick-bar");
@@ -381,11 +421,60 @@
       "</body></html>";
 
     const w = window.open("", "_blank");
-    if (!w) { alert("浏览器拦截了新窗口，请允许弹窗后重试"); return; }
+    if (!w) { luxToast("浏览器拦截了新窗口，请允许弹窗后重试", false); return; }
     w.document.write(html);
     w.document.close();
+
+    // 成功反馈：按钮变成勾 + toast（Lucian #001 / #435）
+    const btn = $("#gen-btn");
+    if (btn) {
+      btn.setAttribute("data-state", "ok");
+      clearTimeout(btn.__t);
+      btn.__t = setTimeout(() => btn.setAttribute("data-state", "idle"), 1600);
+    }
+    luxToast("简历已生成 · 新窗口右上角「打印 / 另存为 PDF」", true);
+  }
+
+  // ---- #435 toast ----
+  function luxToast(msg, ok) {
+    let wrap = document.getElementById("lux-toast-wrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "lux-toast-wrap";
+      wrap.className = "ux lux-toast-wrap";
+      document.body.appendChild(wrap);
+    }
+    const t = document.createElement("div");
+    t.className = "lux-toast ux";
+    t.innerHTML =
+      '<span class="lux-tick" aria-hidden="true">' +
+        '<svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4"/></svg></span>' +
+      '<span class="lux-msg"></span>' +
+      '<button class="lux-x" type="button" aria-label="关闭">' +
+        '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>' +
+      '<span class="lux-pb" aria-hidden="true"><i></i></span>';
+    t.querySelector(".lux-msg").textContent = msg;
+    t.querySelector(".lux-pb i").style.animationDuration = "3000ms";
+    const kill = () => {
+      t.classList.add("is-out");
+      setTimeout(() => t.remove(), 320);
+    };
+    t.querySelector(".lux-x").onclick = kill;
+    clearTimeout(t.__t);
+    t.__t = setTimeout(kill, 3000);
+    wrap.appendChild(t);
   }
 
   window.buildResume = buildResume;
   window.updateBar = updateBar;
+  window.luxToast = luxToast;
+
+  // #001 玻璃按钮：指针位置驱动高光
+  document.addEventListener("pointermove", (e) => {
+    const b = e.target.closest(".lux-btn");
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    b.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  });
 })();
