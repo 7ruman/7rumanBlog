@@ -5,9 +5,11 @@
    ===================================================================== */
 
 /* ---------- 背景层：赤金 HUD 核心影像（视频 + 海报 + 遮罩 + 暗角 + 颗粒 + 扫描线） ----------
-   body 的纯色底不透明会盖住 z-index:-1 的背景层，所以 body 改成透明，
-   根元素（html）留深色兜底。body 上的 background-color 过渡也去掉 ——
-   页面加载时它从实色渐变到透明，0.3 秒里背景层会「闪一下全屏」然后消失。 */
+   背景层用「正层级」而不是 z-index:-1：
+   负层级元素画在 body 背景之下，页面加载/视频就位时会闪一下然后被盖住。
+   现在 .jarvis-bg 是 z-index:0 的普通层，页面内容统一用 z-index:1 压在它上面
+   （内容不改 position，只加 z-index —— 对 static 元素 z-index 无效，所以用
+     "position:relative" 只加在 main/footer 上，header 原本就是 sticky 有 z-index）。 */
 html { background-color: #050608; }
 body,
 body.home {
@@ -15,11 +17,21 @@ body.home {
   transition: color .3s ease;
 }
 .jarvis-bg {
-  position: fixed; inset: 0; z-index: -1;
+  position: fixed; inset: 0; z-index: 0;
   width: 100%; height: 100%;
   overflow: hidden; pointer-events: none;
   background: #050608;
 }
+/* 内容压在背景之上（main/footer 默认 static，z-index 无效，所以要给 relative） */
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+body > .site-header { z-index: 40; }  /* 原本就是 sticky + 40，这里显式再写一次 */
+body > .progress-bar,
+body > .back-to-top,
+body > .lightbox { z-index: 60; }
 .jarvis-bg .jb-poster,
 .jarvis-bg .jb-video {
   position: absolute; inset: -4%;
