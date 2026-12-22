@@ -208,7 +208,7 @@ window.__PROJECTS__ = [
   {
     "name": "STM32+ROS 量产机器人",
     "category": "机器人系统",
-    "desc": "量产架构方案 A：轮式底盘 + 7-DOF 仿生上肢 + 灵巧手 + 滑轨立柱 + 快换板，处于架构与选型收敛阶段。",
+    "desc": "STM32 + ROS 量产机器人方案：micro-ROS（STM32H743 CubeMX 集成 kilted） + SOEM EtherCAT 主站移植 + 轮式底盘 + 7-DOF 仿生上肢 + 灵巧手，含 EtherCAT 主站移植技术报告与 STM32H743 完整工程。",
     "tags": [
       "STM32",
       "ROS2",
@@ -216,14 +216,15 @@ window.__PROJECTS__ = [
       "机械臂"
     ],
     "path": "D:\\STM32_ROS",
-    "repo": "https://github.com/7ruman/stm32-ros",
+    "repo": "https://github.com/7ruman/stm32_ros",
     "private": true,
     "status": "planning",
     "directions": [
       "机器人整机",
       "嵌入式",
       "机械臂",
-      "导航"
+      "导航",
+      "电机"
     ],
     "notes": {
       "机器人整机": [
@@ -232,7 +233,9 @@ window.__PROJECTS__ = [
         "设计 7-DOF 仿生上肢运动链与灵巧手集成方案，含关节模组选型、限位与安全降级策略。",
         "完成轮式底盘差速/舵轮方案对比与 ROS 2 导航栈选型，输出整机架构与选型收敛文档。",
         "用 Gazebo 做参数网格扫测：80 组（力 20–200 N × 高度 0.2–1.6 m × 时长 1.0 s）抗倾覆稳定性仿真，定位异常工况并复测。",
-        "系统集成与联调：下位机与上位机联调，逐台核验配置、装配履历与测试证据；跨专业接口清单与变更记录；C++/Python 工具链。"
+        "系统集成与联调：下位机与上位机联调，逐台核验配置、装配履历与测试证据；跨专业接口清单与变更记录；C++/Python 工具链。",
+        "micro-ROS 桥接（rclc/XRCE-DDS）+ SOEM EtherCAT 主站双通道：ST 节点通过 micro-ROS 接 ROS 2 上位机做话题发布/订阅。",
+        "技术报告沉淀：EtherCAT 主站移植 32KB 报告（平台信息表 / 软件架构 / 9 步流程 / 20 个常见坑）。"
       ],
       "嵌入式": [
         "设计 STM32 下位机（实时控制）+ ROS 2 上位机的双端架构：下位机负责关节/底盘实时闭环，上位机负责感知/规划/业务调度，两端通过定制通信协议对接（心跳、主反馈、急停、下行授权状态）。",
@@ -241,7 +244,9 @@ window.__PROJECTS__ = [
         "外设与底层开发：SPI / I2C / UART / CAN 外设初始化与读写时序，定时器 PWM、DMA 搬运采样，中断优先级分组；多路电机 CAN 总线、编码器反馈、限位/急停 IO。",
         "硬件联调：用示波器/逻辑分析仪做硬件调试（测 CAN 与 PWM 波形，核对波特率、占空比与时序），CubeMX + Keil MDK 工程与烧录；低功耗待机与外设时钟按需使能。",
         "电机与运动控制：FOC 电流环与 SVPWM 调制实现、关节闭环（位置/速度/电流）与轮速控制、S 曲线加减速；BMS 电压/电流/温度监测与保护。",
-        "工程能力：C++ 写 ROS 2 节点（rclcpp）、Python 写工具脚本，Git 协作；控制周期抖动、通信时延与丢包率可观测，参数集中配置并版本化。"
+        "工程能力：C++ 写 ROS 2 节点（rclcpp）、Python 写工具脚本，Git 协作；控制周期抖动、通信时延与丢包率可观测，参数集中配置并版本化。",
+        "micro-ROS 桥接：用 micro_ros_stm32cubemx_utils（kilted）把 STM32H743 接入 ROS 2 网络，含 rclc 节点、话题发布/订阅与 XRCE-DDS 通信（H743_ROS 工程，620MB 分卷）。",
+        "SOEM EtherCAT 主站移植（STM32H743ZIT6 + LAN8742A + Beckhoff EK1100/EL2024/EL1014，SOEM v1.3.x），输出 32KB 移植技术报告：ETH/PHY 初始化、MPU/Cache 一致性、帧收发底层、SOEM nicdrv 适配、分层验证与 20 个常见坑。"
       ],
       "机械臂": [
         "7-DOF 仿生上肢运动链设计与实现：关节模组选型（电机+减速器+编码器）→ 运动学建模 → 关节限位与软限位约束，支持零位标定与零点写入。",
@@ -255,6 +260,10 @@ window.__PROJECTS__ = [
         "ROS 2 导航栈搭建：地图构建 → 定位 → 路径规划 → 速度控制链路，配合雷达与里程计完成 TF 树配置（map→odom→base_link）。",
         "运动控制接入：底盘速度指令接口与下位机 CAN 总线对接，含速度限幅、超时停车与安全降级。",
         "导航与整机协同：导航发起的运动需与上肢/立柱状态协调（如运动时立柱保持在安全高度）。"
+      ],
+      "电机": [
+        "micro-ROS + EtherCAT 双总线：micro-ROS（rclc/XRCE-DDS）接 ROS 2 上位机，SOEM EtherCAT 接伺服驱动器；CAN/CAN FD 与 RS485 作为现场总线补充，总线通信与驱动器通信验证通过。",
+        "EtherCAT 主站移植报告：ETH MAC/DMA、PHY 自协商、MPU/Cache 一致性、帧收发底层，20 个常见坑按硬件/ETH DMA/EtherCAT 协议分层定位（E1/E2 等），问题排查方法论。"
       ]
     },
     "role": "项目负责人 · 整机架构"
@@ -584,7 +593,8 @@ window.__PROJECTS__ = [
     "private": true,
     "status": "tool",
     "directions": [
-      "工具"
+      "工具",
+      "电机"
     ],
     "notes": {
       "工具": [
@@ -615,7 +625,8 @@ window.__PROJECTS__ = [
     "private": true,
     "status": "tool",
     "directions": [
-      "工具"
+      "工具",
+      "嵌入式"
     ],
     "notes": {
       "工具": [
