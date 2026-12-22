@@ -61,17 +61,9 @@
       </div>
     </div>
 
-    <!-- 线框机器人舞台 -->
+    <!-- 线框机器人舞台（去掉光晕球 / 旋转光圈 / 四角标 / UNIT-07 标签，只留 3D 本体） -->
     <div class="home-visual" id="stage" aria-label="线框机器人，跟随鼠标转动头部">
-      <div class="visual-aura" aria-hidden="true"></div>
-      <div class="visual-rings" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
       <canvas id="robot3d" class="stage-canvas" aria-hidden="true"></canvas>
-      <div class="visual-corner tl" aria-hidden="true"></div>
-      <div class="visual-corner tr" aria-hidden="true"></div>
-      <div class="visual-corner bl" aria-hidden="true"></div>
-      <div class="visual-corner br" aria-hidden="true"></div>
-      <div class="visual-tag tag-tl">UNIT-07<span>WIREFRAME</span></div>
-      <div class="visual-tag tag-br">TRACKING<span>MOUSE</span></div>
       <!-- 降级：Three.js 不可用时显示内置 SVG 机器人 -->
       <div class="hero--robot stage-fallback" id="robotFallback" hidden>
         <div class="robot-stage" id="robotStage">

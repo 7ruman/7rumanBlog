@@ -112,9 +112,12 @@
     const colOf = (role) => (role === "eye" ? P.accent3 : role === "accent2" ? P.accent2 : P.accent);
 
     // 单层线条（去掉"光晕副本"，避免看起来像重影/两台机器人）
-    function addPart(parent, geo, role) {
+    // 第 4 个参数是「线条权重」：1.0 = 轮廓主线，0.5 = 结构线，0.28 = 细节线。
+    // 原来所有线都是 opacity 1，球体的 24×16 经纬线全糊在一起，
+    // 看着像「模型截图」而不是线条画。现在按层级淡化，才有线稿的层次感。
+    function addPart(parent, geo, role, weight) {
       const wg = new THREE.WireframeGeometry(geo);
-      const op = 1; // 背景变亮后线条全不透明，保证对比度
+      const op = weight == null ? 0.75 : weight;
       const mat = new THREE.LineBasicMaterial({ color: colOf(role), transparent: true, opacity: op, depthWrite: false });
       mats.push({ mat, role, base: op });
       parent.add(new THREE.LineSegments(wg, mat));
@@ -152,14 +155,14 @@
       parent.add(new THREE.Line(g, mat));
     }
 
-    // 盔壳（线框椭圆，提供头盔体积）
+    // 盔壳（很淡的线框，只提供体积感，不能抢面甲特征线的戏）
     const helm = new THREE.Group(); helm.scale.set(0.95, 1.1, 0.98);
-    addPart(helm, new THREE.SphereGeometry(1, 24, 16), "body", 1.03);
+    addPart(helm, new THREE.SphereGeometry(1, 14, 10), "body", 0.28);
     handHead.add(helm);
 
-    // 面甲板（前脸扇区网格）
+    // 面甲板（同样只留很淡的经纬线 —— 前脸扇区网格）
     const face = new THREE.Group(); face.scale.set(0.95, 1.1, 0.98);
-    addPart(face, new THREE.SphereGeometry(1.012, 18, 12, Math.PI * 0.20, Math.PI * 0.60), "accent2", 1.05);
+    addPart(face, new THREE.SphereGeometry(1.012, 10, 7, Math.PI * 0.20, Math.PI * 0.60), "accent2", 0.22);
     handHead.add(face);
 
     // —— 面甲外轮廓：额角 → 太阳穴 → 颧骨 → 下颌 → 尖下巴（闭合）——
@@ -195,35 +198,36 @@
       const eye = new THREE.Group();
       eye.position.set(sx * 0.25, 0.11, 0.94);
       eye.rotation.y = sx * 0.26;
-      addPart(eye, new THREE.BoxGeometry(0.40, 0.055, 0.05), "eye", 1.25);
+      addPart(eye, new THREE.BoxGeometry(0.40, 0.055, 0.05), "eye", 1.0);
       eyes.add(eye);
       if (sx < 0) eyeL = eye; else eyeR = eye;
     }
 
     // 头顶脊线（头盔中缝）+ 耳部
     const crest = new THREE.Group(); crest.position.set(0, 1.05, 0);
-    addPart(crest, new THREE.BoxGeometry(0.05, 0.06, 1.45), "accent2", 1.12);
+    addPart(crest, new THREE.BoxGeometry(0.05, 0.06, 1.45), "accent2", 0.8);
     handHead.add(crest);
     for (const sx of [-1, 1]) {
       const ear = new THREE.Group(); ear.position.set(sx * 0.97, 0.02, 0);
-      addPart(ear, new THREE.CylinderGeometry(0.18, 0.18, 0.13, 14), "body", 1.06);
+      addPart(ear, new THREE.CylinderGeometry(0.18, 0.18, 0.13, 14), "body", 0.7);
       ear.rotation.z = Math.PI / 2;
       handHead.add(ear);
       const dot = new THREE.Group(); dot.position.set(sx * 1.07, 0.02, 0);
-      addPart(dot, new THREE.SphereGeometry(0.05, 9, 7), "eye", 1.2);
+      addPart(dot, new THREE.SphereGeometry(0.05, 9, 7), "eye", 0.9);
       handHead.add(dot);
     }
 
-    // 真实钢铁侠面甲：开源模型特征棱边（CC BY, github.com/alexespartano/ironman-helmet-stl）
-    // 预提取的线段 JSON（~270KB），加载成功后替换手绘兜底头
-    fetch("assets/media/ironman-edges.json?v=2")
+    // 钢铁侠面甲：开源模型特征棱边（CC BY, github.com/alexespartano/ironman-helmet-stl）
+    // 用「抽稀后」的线段（原 5595 条 → 918 条）：原来线太密，看着像模型截图，
+    // 现在只留骨架线，才有线条画的层次。
+    fetch("assets/media/ironman-edges-thin.json?v=3")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((data) => {
         const arr = new Float32Array(data.e);
         const g = new THREE.BufferGeometry();
         g.setAttribute("position", new THREE.BufferAttribute(arr, 3));
-        const mat = new THREE.LineBasicMaterial({ color: colOf("accent2"), transparent: true, opacity: 1.0, depthWrite: false });
-        mats.push({ mat, role: "accent2", base: 1.0 });
+        const mat = new THREE.LineBasicMaterial({ color: colOf("accent2"), transparent: true, opacity: 0.9, depthWrite: false });
+        mats.push({ mat, role: "accent2", base: 0.9 });
         const helmet = new THREE.LineSegments(g, mat);
         helmet.scale.setScalar(0.85); helmet.position.y = 0.18;
         head.add(helmet);
@@ -233,7 +237,7 @@
           const e = new THREE.Group();
           e.position.set(sx * 0.19, -0.19, 1.11);
           e.rotation.y = sx * 0.22;
-          addPart(e, new THREE.BoxGeometry(0.36, 0.06, 0.05), "eye", 1.25);
+          addPart(e, new THREE.BoxGeometry(0.36, 0.06, 0.05), "eye", 1.0);
           ironEyes.add(e);
         }
         head.add(ironEyes);
@@ -243,40 +247,40 @@
 
     // 颈甲 / 胸甲（六棱柱，装甲板块感）
     const neck = new THREE.Group(); neck.position.y = -1.32;
-    addPart(neck, new THREE.CylinderGeometry(0.30, 0.36, 0.30, 10), "body", 1.06);
+    addPart(neck, new THREE.CylinderGeometry(0.30, 0.36, 0.30, 8), "body", 0.7);
     robot.add(neck);
 
     const torso = new THREE.Group(); torso.position.y = -2.18;
     torso.rotation.y = Math.PI / 6;
-    addPart(torso, new THREE.CylinderGeometry(0.82, 1.08, 1.35, 6), "body", 1.03);
+    addPart(torso, new THREE.CylinderGeometry(0.82, 1.08, 1.35, 6), "body", 0.85);
     robot.add(torso);
 
-    // 胸肌板（左右两块装甲，贴合胸甲斜面）
+    // 胸肌板（左右两块装甲）—— 线条化：只留轮廓线，不画实心块
     for (const sx of [-1, 1]) {
       const pec = new THREE.Group();
       pec.position.set(sx * 0.40, -1.90, 0.80);
       pec.rotation.set(0.28, sx * 0.38, 0);
       const pg = new THREE.Group();
-      addPart(pg, new THREE.BoxGeometry(0.68, 0.52, 0.10), "body", 1.08);
+      addPart(pg, new THREE.BoxGeometry(0.68, 0.52, 0.10), "body", 0.45);
       pec.add(pg);
       robot.add(pec);
     }
 
-    // 方舟反应堆（双环 + 核心）
+    // 方舟反应堆（双环 + 核心）—— 保留，但线条细一些
     const ringG = new THREE.Group(); ringG.position.set(0, -2.12, 0.98);
-    addPart(ringG, new THREE.TorusGeometry(0.36, 0.05, 8, 30), "eye", 1.1);
+    addPart(ringG, new THREE.TorusGeometry(0.36, 0.05, 6, 20), "eye", 0.8);
     robot.add(ringG);
     const ring2 = new THREE.Group(); ring2.position.set(0, -2.12, 1.02);
-    addPart(ring2, new THREE.TorusGeometry(0.21, 0.035, 8, 24), "accent2", 1.12);
+    addPart(ring2, new THREE.TorusGeometry(0.21, 0.035, 6, 16), "accent2", 0.75);
     robot.add(ring2);
     const core = new THREE.Group(); core.position.set(0, -2.12, 1.05);
-    addPart(core, new THREE.SphereGeometry(0.13, 12, 10), "accent2", 1.18);
+    addPart(core, new THREE.SphereGeometry(0.13, 10, 8), "accent2", 1.0);
     robot.add(core);
 
     // 腹部分节（装甲环）
     for (let i = 0; i < 2; i++) {
       const ab = new THREE.Group(); ab.position.y = -3.04 - i * 0.32; ab.rotation.x = Math.PI / 2;
-      addPart(ab, new THREE.TorusGeometry(0.84 - i * 0.07, 0.03, 6, 26), "body", 1.05);
+      addPart(ab, new THREE.TorusGeometry(0.84 - i * 0.07, 0.03, 5, 18), "body", 0.45);
       robot.add(ab);
     }
 
@@ -284,15 +288,15 @@
     for (const sx of [-1, 1]) {
       const shoulder = new THREE.Group(); shoulder.position.set(sx * 1.14, -1.88, 0);
       const sg = new THREE.Group(); sg.scale.set(1, 0.8, 1);
-      addPart(sg, new THREE.CylinderGeometry(0.36, 0.48, 0.38, 6), "body", 1.08);
+      addPart(sg, new THREE.CylinderGeometry(0.36, 0.48, 0.38, 6), "body", 0.55);
       shoulder.add(sg);
       robot.add(shoulder);
 
       const arm = new THREE.Group(); arm.position.set(sx * 1.20, -2.58, 0); arm.rotation.z = -sx * 0.10;
-      addPart(arm, new THREE.CylinderGeometry(0.15, 0.12, 1.0, 10), "body", 1.06);
+      addPart(arm, new THREE.CylinderGeometry(0.15, 0.12, 1.0, 8), "body", 0.6);
       robot.add(arm);
       const hand = new THREE.Group(); hand.position.set(sx * 1.34, -3.16, 0);
-      addPart(hand, new THREE.BoxGeometry(0.20, 0.28, 0.14), "accent2", 1.1);
+      addPart(hand, new THREE.BoxGeometry(0.20, 0.28, 0.14), "accent2", 0.7);
       robot.add(hand);
     }
 
