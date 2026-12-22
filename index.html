@@ -7,7 +7,7 @@
 <meta name="description" content="嵌入式 · 机器人 · 电机控制 — 7ruman 的技术笔记" />
 <link rel="stylesheet" href="assets/css/style.css?v=20" />
 <link rel="stylesheet" href="assets/css/lucian.css?v=4" />
-<link rel="stylesheet" href="assets/css/jarvis.css?v=3" />
+<link rel="stylesheet" href="assets/css/jarvis.css?v=4" />
 </head>
 <body class="home">
 
@@ -67,30 +67,13 @@
       </div>
     </div>
 
-    <!-- 线框机器人舞台（去掉光晕球 / 旋转光圈 / 四角标 / UNIT-07 标签，只留 3D 本体） -->
-    <div class="home-visual" id="stage" aria-label="线框机器人，跟随鼠标转动头部">
+    <!-- JARVIS 赤金 HUD 舞台：reactor 环 + 红色全息人形（与背景影像同源） -->
+    <div class="home-visual" id="stage" aria-label="JARVIS 全息钢铁侠人形">
       <!-- JARVIS 赤金 reactor 环：4 圈嵌套，内芯呼吸（纯装饰） -->
       <div class="hero-reactor" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <canvas id="robot3d" class="stage-canvas" aria-hidden="true"></canvas>
-      <!-- 降级：Three.js 不可用时显示内置 SVG 机器人 -->
-      <div class="hero--robot stage-fallback" id="robotFallback" hidden>
-        <div class="robot-stage" id="robotStage">
-          <svg class="robot" id="robot" viewBox="0 0 200 230" width="240" height="276" role="img" aria-label="交互式机器人">
-            <line class="antenna" x1="100" y1="22" x2="100" y2="42" stroke-width="3"/>
-            <circle class="led" cx="100" cy="16" r="6"/>
-            <circle class="led-pulse" cx="100" cy="16" r="6"/>
-            <rect class="body" x="54" y="42" width="92" height="72" rx="20"/>
-            <circle class="socket" cx="82" cy="74" r="15"/>
-            <circle class="socket" cx="118" cy="74" r="15"/>
-            <circle class="pupil" id="pupilL" cx="82" cy="74" r="6"/>
-            <circle class="pupil" id="pupilR" cx="118" cy="74" r="6"/>
-            <rect class="mouth" x="80" y="98" width="40" height="9" rx="4.5"/>
-            <rect class="body" x="64" y="122" width="72" height="86" rx="18"/>
-            <circle class="panel" cx="100" cy="162" r="16"/>
-            <circle class="led" cx="100" cy="162" r="8"/>
-          </svg>
-        </div>
-      </div>
+      <!-- 红色全息人形：从 JARVIS 背景海报中抽出，半身像 + 胸口反应堆 -->
+      <img class="jarvis-figure" src="assets/media/jarvis-ironman.png"
+           alt="" aria-hidden="true" draggable="false" decoding="async" />
     </div>
   </section>
 
@@ -129,8 +112,6 @@
 
 <script src="assets/js/theme.js?v=14"></script>
 <script src="assets/js/brandbot.js?v=14"></script>
-<script src="assets/js/robot.js?v=14"></script>
-<script src="assets/js/robot3d.js?v=14"></script>
 <script src="assets/js/home.js?v=3"></script>
 </body>
 </html>

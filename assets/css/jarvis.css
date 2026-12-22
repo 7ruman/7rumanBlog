@@ -249,6 +249,31 @@
 @media (max-width: 860px) { .hero-reactor { width: 240px; height: 240px; opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .hero-reactor span:nth-child(4) { animation: none; } }
 
+/* ---------- 红色全息人形：从 JARVIS 背景海报抽出的钢铁侠半身像 ---------- */
+.jarvis-figure {
+  position: relative; z-index: 1;
+  display: block; margin: 0 auto;
+  width: min(72%, 340px); height: auto;
+  object-fit: contain;
+  pointer-events: none; user-select: none;
+  /* 红色网格原色 + 少量发光，融入赤金 HUD */
+  filter: drop-shadow(0 0 18px rgba(255, 59, 48, .38))
+          drop-shadow(0 0 42px rgba(255, 59, 48, .18))
+          saturate(1.12) brightness(1.08);
+  mix-blend-mode: screen;
+  animation: figure-float 6s ease-in-out infinite;
+}
+@keyframes figure-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (max-width: 860px) {
+  .jarvis-figure { width: min(78%, 240px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-figure { animation: none; }
+}
+
 /* ---------- 首页 hero：金环 reactor 氛围（替换掉旧 .stage-glow 的铜橙光斑） ---------- */
 .stage-glow {
   background: radial-gradient(circle at 50% 50%,
