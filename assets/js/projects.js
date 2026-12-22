@@ -382,29 +382,35 @@
       // 多方向时按优先级排序全部展示（去重），不再整机覆盖其它方向。
       const useDirs = ordered;
 
+      // 按方向分组收集（同方向的 notes 合并成一段，不逐条分行）
+      const grouped = [];
       const seen = new Set();
-      const notesText = [];
       for (const d of useDirs) {
         const v = (p.notes || {})[d];
         if (!v) continue;
         const arr = Array.isArray(v) ? v : [v];
+        const parts = [];
         for (const s of arr) {
           const t = String(s || '').trim();
           if (!t || seen.has(t)) continue;
           seen.add(t);
-          notesText.push({ dir: d, text: t });
+          parts.push(t);
         }
+        // 每条 note 结尾多是「。」，合并时不要再叠「；」→ 清理「。；」这种重复标点
+        const merged = parts.join("；")
+          .replace(/。；/g, "。")
+          .replace(/；+/g, "；");
+        if (merged) grouped.push({ dir: d, text: merged });
       }
 
       const d = (p.directions || []).map((x) =>
         '<span class="tag' + (selectedDirs.has(x) ? " on" : "") + '">' + esc2(x) + "</span>").join("");
       const t = (p.tags || []).map((x) => "<span class=\"tag2\">" + esc2(x) + "</span>").join("");
-      // 重点段（按选中方向）+ 原描述兜底
-      // 每条 note 前带方向标签（【导航】等），明确「这段是针对哪个面试岗位写的」
-      const focus = notesText.length
-        ? '<ul class="focus">' + notesText.map((n) =>
-            "<li>" + (useDirs.length > 1 ? '<b>【' + esc2(n.dir) + "】</b>" : "") + esc2(n.text) + "</li>"
-          ).join("") + "</ul>"
+      // 重点段：每个方向一段话（而不是每件事一行）
+      const focus = grouped.length
+        ? grouped.map((g) =>
+            '<p class="focus-p">' + (useDirs.length > 1 ? '<b>【' + esc2(g.dir) + "】</b>" : "") + esc2(g.text) + "</p>"
+          ).join("")
         : "";
       const desc = hitDirs.length
         ? '<p class="desc muted">' + esc2(p.desc) + "</p>"
@@ -442,9 +448,8 @@
       ".tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}" +
       ".tag{font-size:11px;background:#f2efe8;color:#726d61;border-radius:4px;padding:1px 7px}" +
       ".tag.on{background:#b07a2a;color:#fff}" +
-      ".focus{margin:0 0 7px;padding-left:18px;font-size:13px;line-height:1.75}" +
-      ".focus li{margin-bottom:2px}" +
-      ".focus li b{color:#8a5510}" +
+      ".focus-p{margin:0 0 6px;font-size:13px;line-height:1.78}" +
+      ".focus-p b{color:#8a5510}" +
       ".desc.muted{color:#8a877e;font-size:12.5px}" +
       ".tag2{font-size:11px;background:#f5f2ec;color:#726d61;border-radius:4px;padding:1px 7px}" +
       ".repo{font-size:11.5px;color:#8a877e;font-family:ui-monospace,Consolas,monospace;word-break:break-all}" +
