@@ -370,7 +370,32 @@
     const selectedDirs = dirs;
     const items = sel.map((p, i) => {
       const hitDirs = (p.directions || []).filter((d) => selectedDirs.has(d));
-      const notesText = hitDirs.map((d) => (p.notes || {})[d]).filter(Boolean);
+
+      // 方向描述：notes[d] 可以是字符串（一条）或字符串数组（多条简历级描述）。
+      // 多方向叠加时会重复（比如「机器人整机」的细化里已经含子系统内容），
+      // 所以按顺序收集 + 去重；「机器人整机」是总览型，若被选中就用它而不再叠子系统。
+      const priority = ['机器人整机', '机械臂', '导航', '电机', '嵌入式', '视觉',
+                        '机器学习', '大模型', 'AI Agent', '硬件设计', '工具'];
+      const ordered = hitDirs.slice().sort(
+        (a, b) => priority.indexOf(a) - priority.indexOf(b));
+      const useDirs = ordered.includes('机器人整机') && ordered.length > 1
+        ? ['机器人整机']
+        : ordered;
+
+      const seen = new Set();
+      const notesText = [];
+      for (const d of useDirs) {
+        const v = (p.notes || {})[d];
+        if (!v) continue;
+        const arr = Array.isArray(v) ? v : [v];
+        for (const s of arr) {
+          const t = String(s || '').trim();
+          if (!t || seen.has(t)) continue;
+          seen.add(t);
+          notesText.push(t);
+        }
+      }
+
       const d = (p.directions || []).map((x) =>
         '<span class="tag' + (selectedDirs.has(x) ? " on" : "") + '">' + esc2(x) + "</span>").join("");
       const t = (p.tags || []).map((x) => "<span class=\"tag2\">" + esc2(x) + "</span>").join("");
