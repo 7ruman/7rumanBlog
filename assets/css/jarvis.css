@@ -1,0 +1,155 @@
+/* =====================================================================
+   JARVIS 赤金 HUD 皮肤层
+   视觉语言移植自 QIFANAI/dsh-startup-jarvis 的 mark7 预设（MIT）：
+   底黑 + 金 #ffc46b + 赤 #ff3b30 · 玻璃面板 · 四角枢轴 · 呼吸金环
+   只取「视觉语法」，不搬它的视频/音频素材（第三方版权），不动排版字号。
+   ===================================================================== */
+
+/* ---------- 四角枢轴：HUD 取景框（纯装饰，pointer-events:none） ---------- */
+.hud-corners { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.hud-corners::before,
+.hud-corners::after {
+  content: ""; position: fixed; width: 54px; height: 54px;
+  border: 0 solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.hud-corners::before {
+  top: 14px; left: 14px;
+  border-top-width: 1px; border-left-width: 1px;
+}
+.hud-corners::after {
+  right: 14px; bottom: 14px;
+  border-bottom-width: 1px; border-right-width: 1px;
+}
+/* 另两条角标放在内部元素上，避免伪元素数量不够 */
+.hud-corners i {
+  position: fixed; width: 54px; height: 54px; pointer-events: none;
+  border: 0 solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.hud-corners i:nth-child(1) { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
+.hud-corners i:nth-child(2) { left: 14px; bottom: 14px; border-bottom-width: 1px; border-left-width: 1px; }
+
+/* HUD 细线取景：顶部一条极淡金线 + 底部渐隐 */
+.hud-rule {
+  position: fixed; left: 0; right: 0; top: 0; height: 1px; z-index: 41;
+  background: linear-gradient(90deg,
+    transparent 0%, color-mix(in srgb, var(--accent) 45%, transparent) 18%,
+    color-mix(in srgb, var(--accent) 25%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 82%, transparent 100%);
+  opacity: .55; pointer-events: none;
+}
+
+/* ---------- 玻璃面板（G1/G2/G3 配方 → 半透膜 + 高光边） ---------- */
+.hud-glass {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--bg-card) 82%, transparent),
+    color-mix(in srgb, var(--bg-card-2) 88%, transparent));
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--accent) 12%, transparent),
+    0 18px 44px rgba(0,0,0,.5);
+}
+
+/* ---------- 卡片：赤金描边 + hover 金微光 ---------- */
+.proj-card,
+.post-card,
+.card {
+  border-color: color-mix(in srgb, var(--border) 70%, var(--accent) 8%);
+}
+.proj-card:hover,
+.post-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* ---------- 按钮：金底黑字 + 红金 hover ---------- */
+.btn-primary {
+  background: var(--accent);
+  color: #120c04;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.btn-primary:hover {
+  background: var(--gold-hi, var(--accent));
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.btn-ghost {
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 昼面：金变深了，金底上要白字才够对比（6.06:1 vs 深字 3.08:1） */
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .tag-chip.active,
+[data-theme="light"] .dir-chip.on,
+[data-theme="light"] .dir-pick.on,
+[data-theme="light"] .hproj-link.primary,
+[data-theme="light"] .hproj-link:hover,
+[data-theme="light"] .copy-btn:hover,
+[data-theme="light"] .lux-chip.on,
+[data-theme="light"] .lux-chip[aria-pressed="true"] {
+  color: #ffffff;
+}
+
+/* ---------- .btn 之外：通用链接/强调色已有 --accent，自动变金 ---------- */
+
+/* ---------- 阅读进度条：赤金渐变 ---------- */
+.progress-bar {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent) 60%, var(--gold-hi, var(--accent)));
+}
+
+/* ---------- 选区：金 ---------- */
+::selection {
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--text);
+}
+
+/* ---------- 头部：近黑玻璃 + 底部金线 ---------- */
+.site-header {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border-soft));
+}
+.nav a.active { position: relative; }
+.nav a.active::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px;
+  height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  opacity: .85;
+}
+
+/* ---------- 首页 hero：金环 reactor 氛围（替换掉旧 .stage-glow 的铜橙光斑） ---------- */
+.stage-glow {
+  background: radial-gradient(circle at 50% 50%,
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--crimson, #ff3b30) 10%, transparent) 38%,
+    transparent 68%);
+  filter: blur(30px);
+}
+/* 标题里那一个词：金，静态——只留一个亮色，不做渐变字 */
+.home-grad { color: var(--accent); }
+
+/* ---------- 首页网格底：金线网格 ---------- */
+.home-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px);
+  opacity: .32;
+}
+
+/* ---------- 移动端：四角枢轴收窄，避免压到内容 ---------- */
+@media (max-width: 640px) {
+  .hud-corners::before, .hud-corners::after,
+  .hud-corners i { width: 32px; height: 32px; }
+  .hud-corners::before, .hud-corners i:nth-child(1) { top: 8px; }
+  .hud-corners::before, .hud-corners i:nth-child(2) { left: 8px; }
+  .hud-corners::after, .hud-corners i:nth-child(1) { right: 8px; }
+  .hud-corners::after, .hud-corners i:nth-child(2) { bottom: 8px; }
+}
+
+/* ---------- 动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hud-corners, .hud-rule { animation: none !important; }
+}

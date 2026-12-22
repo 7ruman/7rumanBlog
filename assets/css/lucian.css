@@ -20,14 +20,14 @@
   --ux-accent-2:var(--accent-3);
   --ux-accent-soft:var(--accent-soft);
   --ux-accent-ink:#fff;
-  --ux-mint:#6fbf8b;
-  --ux-warn:#d9a441;
-  --ux-danger:#d9614f;
+  --ux-mint:#54d98c;
+  --ux-warn:#f5b942;
+  --ux-danger:#ff5a5a;
   --ux-glass:rgba(255,255,255,.07);
-  --ux-glass-line:rgba(255,255,255,.18);
-  --ux-shadow:rgba(0,0,0,.45);
-  --ux-shadow-strong:rgba(0,0,0,.72);
-  --ux-grad:linear-gradient(120deg,#c9782a,#e39a4f 55%,#8fb4a8);
+  --ux-glass-line:rgba(255,196,107,.18);
+  --ux-shadow:rgba(0,0,0,.55);
+  --ux-shadow-strong:rgba(0,0,0,.78);
+  --ux-grad:linear-gradient(120deg,#b07a2a,#ffc46b 55%,#ffd89a);
   --ux-ease:cubic-bezier(.2,.8,.2,1);
   --ux-spring:cubic-bezier(.2,1,.3,1);
 }
@@ -50,10 +50,10 @@
   --ux-warn:#b5721a;
   --ux-danger:#c24430;
   --ux-glass:rgba(255,255,255,.58);
-  --ux-glass-line:rgba(255,255,255,.85);
-  --ux-shadow:rgba(40,32,18,.14);
-  --ux-shadow-strong:rgba(40,32,18,.3);
-  --ux-grad:linear-gradient(120deg,#9a5510,#c9782a 55%,#4f7a6b);
+  --ux-glass-line:rgba(169,102,0,.30);
+  --ux-shadow:rgba(10,14,20,.14);
+  --ux-shadow-strong:rgba(10,14,20,.30);
+  --ux-grad:linear-gradient(120deg,#a96600,#d98a1a 55%,#b06a10);
   --ux-ease:cubic-bezier(.2,.8,.2,1);
   --ux-spring:cubic-bezier(.2,1,.3,1);
 }
