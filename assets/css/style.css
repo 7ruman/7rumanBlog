@@ -457,7 +457,9 @@ body.home {
   min-height: 100vh;
   overflow-x: clip;
   overflow-y: visible;
-  background-color: var(--bg);
+  /* 首页有 JARVIS 背景层（position:fixed; z-index:-1），body 若是实色底会把它整个盖住，
+     所以首页 body 透明，让视频成为真正的底 */
+  background-color: transparent;
   background-image: none;
 }
 [data-theme="light"] body.home {

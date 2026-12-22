@@ -5,6 +5,10 @@
    ===================================================================== */
 
 /* ---------- 背景层：赤金 HUD 核心影像（视频 + 海报 + 遮罩 + 暗角 + 颗粒 + 扫描线） ---------- */
+/* body 的纯色底（--bg）不透明，会把 z-index:-1 的背景层整个盖住，
+   所以挂了背景层的页面把 body 底色调透明，让视频成为真正的底。 */
+body,
+body.home { background-color: transparent; }
 .jarvis-bg {
   position: fixed; inset: 0; z-index: -1;
   width: 100%; height: 100%;
