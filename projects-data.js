@@ -734,13 +734,14 @@ window.__PROJECTS__ = [
       "电机": [
         "手写 FOC 算法库（纯 C + float，不依赖 MCSDK 黑盒）：clarke / park / svpwm / pid / foc 五大模块，逐行中文注释，换 MCU 只需改 foc_config.h。",
         "三步验证均已实测通过：算法单元测试 10/10 PASS、V/f 开环仿真 213 rpm vs 同步 214 rpm、FOC 双闭环仿真 1000 rpm 精确命中且负载后无静差。",
-        "MATLAB 纯脚本仿真（pmsm_model / foc_closedloop / run_all），含 PI 参数整定、电机参数软件辨识（离线拟合 Rs/Ld/Lq/磁链）。",
-        "分级硬件实验 L0–L4：从 V/f 开环、IF 电流闭环、SMO 无感观测到 FOC 双闭环，配合 X-STAR-S STM32G431RBT6 驱动板 + 2808 航模电机；配套 3 篇理论文档（核心原理 / PI 整定 / 参数辨识）。"
+        "PI 参数整定按带宽法算好：ωc = 2π·fc（fc 取开关频率的 1/10），Kp = L·ωc、Ki = R·ωc；2808 参数代入得 Kp=0.151、Ki=628，电流环 80 µs 内跟踪给定（约 1.6 个 PWM 周期）。",
+        "电机参数软件辨识两条路线：ST Motor Profiler（MCSDK Workbench 6.3.2，HIL 自动辨识 Rs/Ld/Lq/ψm/Ke/J/B）与 MATLAB 最小二乘数据拟合（无 Profiler 时兜底）。",
+        "MATLAB 纯脚本仿真（pmsm_model / foc_closedloop / run_all），含分级硬件实验 L0–L4：V/f 开环 → IF 电流闭环 → SMO 无感观测 → FOC 双闭环。"
       ],
       "嵌入式": [
-        "纯 C 算法库实现：定点/浮点兼容，采样链参数（采样电阻/运放增益/ADC 零点）集中在 foc_config.h 配置。",
-        "PC 端单元测试（gcc）验证 clarke/park/svpwm/pid 各模块，先跑通数学再上硬件。",
-        "STM32G431 带 FPU 的移植与硬件实验：PWM 输出、ADC 采样、编码器/Hall 接口；安全优先（限流电源、卸负载、逐步上电）。"
+        "纯 C 算法库实现（G431 带 FPU）：定点/浮点兼容，采样链参数（采样电阻/运放增益/ADC 零点）集中在 foc_config.h 配置。",
+        "PC 端单元测试（gcc）验证 clarke/park/svpwm/pid 各模块，先跑通数学再上硬件；C 语言基础扎实（指针、定点数、寄存器级操作）。",
+        "STM32G431 移植与硬件实验：PWM 输出、ADC 采样、编码器/Hall 接口；USART2 连 PC 做 Profiler 调试；安全优先（限流电源、卸负载、逐步上电）。"
       ]
     }
   },
@@ -767,14 +768,16 @@ window.__PROJECTS__ = [
     ],
     "notes": {
       "电机": [
-        "把 SOEM EtherCAT 主站移植到 STM32H743，实现电机驱动器的周期性过程数据通信与 PDO 映射。",
-        "从站扫描、配置与状态机（INIT→PREOP→SAFEOP→OP）完整流程；对象字典与 PDO 映射代码自研。",
-        "伺服驱动器侧控制链路：力矩环/速度环/位置环三环串联，PID 参数整定与抗积分饱和；配合编码器/霍尔反馈做换相与转速估算。"
+        "把 SOEM EtherCAT 主站移植到 STM32H743：ec_config_init → ec_configdc（DC 分布式时钟）→ ec_config_map(IOmap) 完成从站配置与 PDO 映射。",
+        "实现 CiA402 伺服驱动器对象字典与 PDO 映射：SDO 写 0x1C12（同步管理器分配）与 0x1600（RxPDO 映射）——0x6040 控制字、0x607A 目标位置、0x60FF 目标速度、0x6060 运行模式。",
+        "实现 CiA402 状态机：读 0x6041 状态字（0x0631/0x0633/0x1637 等），按 startup_step 走 禁止接通→接通→使能→运行 的切换流程。",
+        "周期过程数据：ec_send_processdata / ec_receive_processdata 收发 PDO，wkc 校验；伺服使能与目标位置下发（csp 周期同步位置模式）。"
       ],
       "嵌入式": [
-        "STM32H743 + FreeRTOS：替换 SOEM 的 OS 抽象层（定时器/线程/网卡）为 MCU 实现；ec_port 接到 CubeMX 的 HAL_ETH_ 接口。",
-        "LAN8742 PHY 驱动与 ETH MAC 初始化；网络中断与实时任务优先级处理，保证主站周期不被阻塞。",
-        "Keil MDK 工程（SOEM_STM32H7.uvprojx）、J-Link 下载调试、USART2 调试输出；core 层含 eth/gpio/tim/usart 外设初始化。"
+        "STM32H743 + LAN8742 PHY：ec_port 接到 CubeMX 的 HAL_ETH_ 接口，ETH MAC/PHY 驱动对接。",
+        "裸机 + 定时器中断架构（无 FreeRTOS）：主循环里跑 EtherCAT 状态机，TIM 做周期节拍；核心外设 eth/gpio/tim/usart 初始化。",
+        "Keil MDK 工程（SOEM_STM32H7.uvprojx）：J-Link 下载调试、USART2 调试输出；SOEM 1.3.0 源码 + User/Src（ecatuser.c 等）。",
+        "工程能力：C 语言实现协议栈对接与状态机（指针、结构体内存布局、寄存器级操作）。"
       ]
     }
   },
@@ -802,13 +805,13 @@ window.__PROJECTS__ = [
     "notes": {
       "电机": [
         "FOC 三阶段例程：VF 开环（按键 SW3 启停）→ IF 电流闭环 → FSMO 无感观测（滑模），逐步从开环走到无感 FOC。",
-        "ST-MCSDK 6.3.2 FOC 工程（Encoder + STO）在 2808 航模电机上调通；含 ABZ 编码器、STO 功能与 Profiler 观测。",
-        "开发板原理图与用户手册对照，理解电流采样链、栅极驱动与保护电路。"
+        "ST-MCSDK 6.3.2 FOC 工程（Encoder + STO）在 2808 航模电机上调通；含 ABZ 编码器、STO（安全转矩关断）与 Profiler 观测。",
+        "开发板原理图与用户手册对照，理解电流采样链（采样电阻+运放）、栅极驱动与保护电路。"
       ],
       "嵌入式": [
-        "STM32G431RBT6 的 FOC 硬件平台：电流采样（采样电阻+运放）、PWM 调制、编码器/Hall 接口。",
+        "STM32G431RBT6 的 FOC 硬件平台：电流采样、PWM 调制、编码器/Hall 接口；USART2 串口调试。",
         "Keil / ST 电机库两条开发链路都跑通，对比 MCSDK 黑盒与手写 FOC 的差异。",
-        "STO（安全转矩关断）与故障保护；按键启停、状态指示等调试功能。"
+        "STO 安全转矩关断与故障保护；按键启停、状态指示等调试功能。"
       ]
     }
   }
