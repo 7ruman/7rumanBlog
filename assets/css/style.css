@@ -4,22 +4,22 @@
    ========================================================= */
 
 :root {
-  /* 深色主题（默认） */
-  --bg: #0c0f16;
-  --bg-soft: #121722;
-  --bg-card: #151b27;
-  --bg-card-2: #1a2130;
-  --border: #232c3d;
-  --border-soft: #1c2433;
-  --text: #e8ebf4;
-  --text-soft: #a6b0c5;
-  --muted: #6e7990;
-  --accent: #7aa2f7;
-  --accent-2: #bb9af7;
-  --accent-3: #7dcfff;
-  --accent-soft: rgba(122,162,247,.13);
-  --accent-2-soft: rgba(187,154,247,.13);
-  --code-bg: #0f131c;
+  /* 深色主题（默认）—— 中性灰底 + 铜橙点缀，不是靛蓝/紫那一套 */
+  --bg: #17181c;
+  --bg-soft: #1c1e22;
+  --bg-card: #1e2025;
+  --bg-card-2: #232529;
+  --border: #303238;
+  --border-soft: #26282d;
+  --text: #e9e7e2;
+  --text-soft: #a8a59d;
+  --muted: #8a877e;
+  --accent: #e39a4f;
+  --accent-2: #c9782a;
+  --accent-3: #8fb4a8;
+  --accent-soft: rgba(227,154,79,.12);
+  --accent-2-soft: rgba(201,120,42,.12);
+  --code-bg: #1a1c20;
   --shadow: 0 12px 34px rgba(0,0,0,.42);
   --shadow-sm: 0 5px 16px rgba(0,0,0,.28);
   --radius: 16px;
@@ -31,23 +31,23 @@
   --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 [data-theme="light"] {
-  --bg: #f5f7fb;
-  --bg-soft: #eaeef6;
+  --bg: #f6f4ef;
+  --bg-soft: #efede6;
   --bg-card: #ffffff;
-  --bg-card-2: #f7f9fd;
-  --border: #e4e8f1;
-  --border-soft: #edf1f7;
-  --text: #1a2030;
-  --text-soft: #4c5769;
-  --muted: #8a94a7;
-  --accent: #3d6fe3;
-  --accent-2: #7c5cff;
-  --accent-3: #0e93ad;
-  --accent-soft: rgba(61,111,227,.09);
-  --accent-2-soft: rgba(124,92,255,.09);
-  --code-bg: #f1f4fa;
-  --shadow: 0 12px 34px rgba(23,38,80,.09);
-  --shadow-sm: 0 5px 16px rgba(23,38,80,.06);
+  --bg-card-2: #faf8f4;
+  --border: #ddd8cd;
+  --border-soft: #e8e4da;
+  --text: #1e1d1a;
+  --text-soft: #57544d;
+  --muted: #726d61;
+  --accent: #9a5510;
+  --accent-2: #b46a20;
+  --accent-3: #4f7a6b;
+  --accent-soft: rgba(154,85,16,.09);
+  --accent-2-soft: rgba(180,106,32,.09);
+  --code-bg: #f2efe8;
+  --shadow: 0 12px 34px rgba(40,32,18,.09);
+  --shadow-sm: 0 5px 16px rgba(40,32,18,.06);
 }
 
 * { box-sizing: border-box; }
@@ -60,12 +60,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background-color: var(--bg);
-  /* 渐变网格背景（替代纯色，制造氛围） */
-  background-image:
-    radial-gradient(60% 42% at 12% -4%, var(--accent-soft), transparent 70%),
-    radial-gradient(46% 38% at 92% 2%, var(--accent-2-soft), transparent 72%),
-    radial-gradient(40% 30% at 50% 110%, rgba(125,207,255,.07), transparent 70%);
-  background-attachment: fixed;
+  /* 纯色底 —— 以前那三层蓝紫 radial-gradient 是「AI 感」的主要来源，去掉了 */
   transition: background-color .3s ease, color .3s ease;
 }
 a { color: var(--accent); text-decoration: none; }
@@ -81,8 +76,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- 阅读进度条 ---------- */
 .progress-bar {
   position: fixed; top: 0; left: 0; height: 3px; width: 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-  z-index: 60; transition: width .1s linear; box-shadow: 0 0 12px var(--accent-soft);
+  background: var(--accent);
+  z-index: 60; transition: width .1s linear;
 }
 
 /* ---------- Header ---------- */
@@ -98,9 +93,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .brand-mark {
   width: 44px; height: 44px; border-radius: 13px;
   display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .5px;
-  box-shadow: 0 6px 18px var(--accent-soft);
   overflow: hidden;
 }
 /* 站标小机器人（眼睛/头部跟随鼠标） */
@@ -146,7 +140,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .robot .mouth { fill: var(--accent); }
 .robot .panel { fill: var(--bg-soft); stroke: var(--accent); stroke-width: 2; }
 .hero--robot .hero-eyebrow { margin-top: 4px; }
-.hero-eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 3.5px; font-weight: 700; margin: 0 0 16px; }
+.hero-eyebrow { color: var(--accent); font-size: 12.5px; letter-spacing: .6px; font-weight: 600; margin: 0 0 14px; }
 .hero-title { font-size: clamp(31px, 5.2vw, 50px); line-height: 1.16; margin: 0 0 18px; font-weight: 800; letter-spacing: -1px; }
 .hero-title br + * { }
 .hero-sub { color: var(--text-soft); max-width: 650px; font-size: 16px; margin: 0 0 28px; }
@@ -163,7 +157,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- 按钮 ---------- */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 21px; border-radius: 11px; font-weight: 600; font-size: 14px; cursor: pointer; border: 1px solid transparent; transition: .2s; }
 .btn:hover { text-decoration: none; transform: translateY(-2px); }
-.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 24px var(--accent-soft); }
+.btn-primary { background: var(--accent); color: #fff; }
 .btn-ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -187,7 +181,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .post-card::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-  background: linear-gradient(var(--accent), var(--accent-2)); opacity: 0; transition: opacity .22s ease;
+  background: var(--accent); opacity: 0; transition: opacity .22s ease;
 }
 .post-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: var(--shadow); text-decoration: none; }
 .post-card:hover::before { opacity: 1; }
@@ -250,7 +244,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- TOC 侧栏 ---------- */
 .toc { position: sticky; top: calc(var(--header-h) + 22px); font-size: 13.5px; max-height: calc(100vh - var(--header-h) - 60px); overflow-y: auto; padding-left: 4px; }
-.toc-title { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0 0 12px; }
+.toc-title { font-size: 12.5px; letter-spacing: .3px; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
 .toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
 .toc li a { display: block; padding: 5px 0 5px 13px; color: var(--muted); border-left: 2px solid transparent; margin-left: -1px; transition: .18s; line-height: 1.5; }
 .toc li a:hover { color: var(--text); text-decoration: none; }
@@ -283,18 +277,18 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .mermaid[data-processed] { background: transparent; border: 0; padding: 0; }
 
 /* ---------- 语法高亮 token ---------- */
-.tok-key { color: #ff7b9c; }
-.tok-str { color: #8ce99a; }
-.tok-com { color: #6b7585; font-style: italic; }
-.tok-num { color: #ffd479; }
-.tok-fn  { color: #74c0fc; }
-.tok-op  { color: #d0bfff; }
-[data-theme="light"] .tok-key { color: #c2255c; }
-[data-theme="light"] .tok-str { color: #2f8a3b; }
-[data-theme="light"] .tok-com { color: #8a94a6; }
-[data-theme="light"] .tok-num { color: #b8860b; }
-[data-theme="light"] .tok-fn  { color: #1c6fd6; }
-[data-theme="light"] .tok-op  { color: #7a3fd0; }
+.tok-key { color: #ff8a72; }
+.tok-str { color: #9bc98d; }
+.tok-com { color: #6f7379; font-style: italic; }
+.tok-num { color: #e3b264; }
+.tok-fn  { color: #9fbfae; }
+.tok-op  { color: #c9a7d4; }
+[data-theme="light"] .tok-key { color: #b04a30; }
+[data-theme="light"] .tok-str { color: #3f7a4a; }
+[data-theme="light"] .tok-com { color: #8a8579; }
+[data-theme="light"] .tok-num { color: #8a6314; }
+[data-theme="light"] .tok-fn  { color: #2f6f5c; }
+[data-theme="light"] .tok-op  { color: #7a5a8a; }
 
 .post-nav { margin: 34px 0 10px; }
 
@@ -307,14 +301,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Projects 页 ---------- */
 .page-head { padding: 56px 0 26px; position: relative; overflow: hidden; }
-.page-head .eyebrow { color: var(--accent); font-size: 12.5px; letter-spacing: 2px; font-weight: 700; margin: 0 0 10px; }
-.page-head h1 { font-size: clamp(28px, 5vw, 42px); margin: 0 0 10px; letter-spacing: -.8px; }
+.page-head .eyebrow { color: var(--accent); font-size: 12.5px; letter-spacing: .5px; font-weight: 600; margin: 0 0 10px; }
+.page-head h1 { font-size: clamp(26px, 4.2vw, 38px); margin: 0 0 10px; letter-spacing: -.5px; }
 .page-head p { color: var(--text-soft); margin: 0; max-width: 680px; line-height: 1.6; }
 
 .proj-toolbar { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 22px 0 6px; }
 .proj-count { color: var(--muted); font-size: 13px; }
 
-.proj-cat { margin: 32px 0 15px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-2); font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.proj-cat { margin: 32px 0 15px; font-size: 13.5px; letter-spacing: .2px; color: var(--text-soft); font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .proj-cat::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
 .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
@@ -355,10 +349,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .clone-note-tip { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
 
 .status-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.status-active { color: #8ce99a; background: rgba(140,233,154,.14); }
-.status-planning { color: #74c0fc; background: rgba(116,192,252,.14); }
-.status-demo { color: #ffd479; background: rgba(255,212,121,.14); }
-.status-tool { color: #d0bfff; background: rgba(208,191,255,.16); }
+.status-active { color: #9bc98d; background: rgba(155,201,141,.14); }
+.status-planning { color: #e39a4f; background: rgba(227,154,79,.14); }
+.status-demo { color: #e3b264; background: rgba(227,178,100,.14); }
+.status-tool { color: #a8a59d; background: rgba(168,165,157,.16); }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1024px) {
@@ -418,24 +412,25 @@ body.home .brand-name, body.home .nav a { text-shadow: 0 1px 14px color-mix(in s
 .stage-footer .muted { color: var(--muted); }
 
 /* =========================================================
-   首页 v15：科技 HUD 风（网格底 + 线框机器人 + 终端面板）
+   首页 v15：HUD 风（网格底 + 线框机器人 + 终端面板）
+   —— 配色和全站一致（中性灰 + 铜橙），不再单独用「深蓝黑 + 青 + 紫」
    ========================================================= */
 body.home {
-  --bg: #05080f;
-  --bg-soft: #080e1a;
-  --bg-card: #0a1222;
-  --bg-card-2: #0d1730;
-  --border: #16233c;
-  --border-soft: #111c30;
-  --text: #e6f1ff;
-  --text-soft: #93a8c7;
-  --muted: #5f7596;
-  --accent: #4cc9ff;
-  --accent-2: #7b6cff;
-  --accent-3: #7df9ff;
-  --accent-soft: rgba(76, 201, 255, .12);
-  --accent-2-soft: rgba(123, 108, 255, .14);
-  --code-bg: #060b14;
+  --bg: #17181c;
+  --bg-soft: #1c1e22;
+  --bg-card: #1e2025;
+  --bg-card-2: #232529;
+  --border: #303238;
+  --border-soft: #26282d;
+  --text: #e9e7e2;
+  --text-soft: #a8a59d;
+  --muted: #8a877e;
+  --accent: #e39a4f;
+  --accent-2: #c9782a;
+  --accent-3: #8fb4a8;
+  --accent-soft: rgba(227, 154, 79, .12);
+  --accent-2-soft: rgba(201, 120, 42, .12);
+  --code-bg: #1a1c20;
   height: auto;
   min-height: 100vh;
   overflow-x: clip;
@@ -444,21 +439,21 @@ body.home {
   background-image: none;
 }
 [data-theme="light"] body.home {
-  --bg: #f3f7fd;
-  --bg-soft: #e9eff9;
+  --bg: #f6f4ef;
+  --bg-soft: #efede6;
   --bg-card: #ffffff;
-  --bg-card-2: #f4f8ff;
-  --border: #d8e3f2;
-  --border-soft: #e6edf7;
-  --text: #0c1830;
-  --text-soft: #47597a;
-  --muted: #7b8aa5;
-  --accent: #0a6fdc;
-  --accent-2: #5b47e0;
-  --accent-3: #0891b2;
-  --accent-soft: rgba(10, 111, 220, .09);
-  --accent-2-soft: rgba(91, 71, 224, .09);
-  --code-bg: #eef3fb;
+  --bg-card-2: #faf8f4;
+  --border: #ddd8cd;
+  --border-soft: #e8e4da;
+  --text: #1e1d1a;
+  --text-soft: #57544d;
+  --muted: #726d61;
+  --accent: #9a5510;
+  --accent-2: #b46a20;
+  --accent-3: #4f7a6b;
+  --accent-soft: rgba(154, 85, 16, .09);
+  --accent-2-soft: rgba(180, 106, 32, .09);
+  --code-bg: #f2efe8;
 }
 
 /* 头部：回到常规 sticky 玻璃条 */
@@ -471,11 +466,10 @@ body.home .site-header {
 body.home .brand-name, body.home .nav a { text-shadow: none; }
 body.home .site-header .container { max-width: 1180px; }
 body.home .brand-name { white-space: nowrap; }
-body.home .brand-mark {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 20px var(--accent-soft);
-}
+body.home .brand-mark { box-shadow: none; }
 
-/* 背景层 */
+/* 背景层：只留一层很淡的网格。原来那两团 blur(90px) 的发光球 + 扫描线
+   （home-glow / home-scan）是典型的 AI 味，删掉了。 */
 .home-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .home-grid {
   position: absolute; inset: -2px;
@@ -485,25 +479,11 @@ body.home .brand-mark {
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 18%, #000 15%, transparent 78%);
   mask-image: radial-gradient(ellipse 95% 75% at 50% 18%, #000 15%, transparent 78%);
-  opacity: .65;
+  opacity: .45;
 }
-[data-theme="light"] .home-grid { opacity: .5; }
-.home-glow { position: absolute; border-radius: 50%; filter: blur(90px); }
-.glow-a {
-  width: 46vw; height: 46vw; right: -8vw; top: -6vw;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent), transparent 66%);
-}
-.glow-b {
-  width: 42vw; height: 42vw; left: -10vw; top: 36vh;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 66%);
-}
-[data-theme="light"] .home-glow { opacity: .55; }
-.home-scan {
-  position: absolute; left: 0; right: 0; top: -18vh; height: 18vh;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
-  animation: home-scan 9s linear infinite;
-}
-@keyframes home-scan { 0% { transform: translateY(0); } 100% { transform: translateY(136vh); } }
+[data-theme="light"] .home-grid { opacity: .35; }
+.home-glow { display: none; }
+.home-scan { display: none; }
 
 .home-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
@@ -516,35 +496,30 @@ body.home .brand-mark {
 }
 .home-eyebrow {
   display: flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: 2.4px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .5px;
   color: var(--accent); font-weight: 600; margin: 0 0 20px;
 }
 .home-eyebrow .led {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px var(--accent);
-  animation: home-led 2s ease-in-out infinite;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
-@keyframes home-led { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+/* 呼吸灯动画去掉 —— 一直闪的 LED 是那种「AI 科技感」小细节 */
 .home-title {
-  font-size: clamp(40px, 5.6vw, 76px); line-height: 1.05; letter-spacing: -.03em;
-  font-weight: 900; margin: 0 0 22px;
+  font-size: clamp(34px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.02em;
+  font-weight: 800; margin: 0 0 20px;
 }
 .home-grad {
-  background: linear-gradient(92deg, var(--accent-3), var(--accent) 38%, var(--accent-2) 78%, #e879f9 112%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  background-size: 200% auto; animation: home-grad 7s ease-in-out infinite alternate;
+  /* 原来是四色渐变 + 流动动画（accent-3 → accent → accent-2 → 粉紫），
+     典型的「AI 渐变字」。现在只用一个铜橙色，静态。 */
+  color: var(--accent);
 }
-@keyframes home-grad { 0% { background-position: 0% center; } 100% { background-position: 100% center; } }
 .home-sub {
   font-size: 16.5px; line-height: 1.8; color: var(--text-soft);
   max-width: 540px; margin: 0 0 28px;
 }
 .home-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
 .home-actions .btn { padding: 13px 22px; border-radius: 10px; font-size: 14.5px; }
-.home-actions .btn-primary {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 12px 30px var(--accent-soft);
-}
-.home-actions .btn-ghost { background: color-mix(in srgb, var(--bg-card) 80%, transparent); backdrop-filter: blur(8px); }
+.home-actions .btn-ghost { background: var(--bg-card); }
 
 /* 终端面板 */
 .home-term {
@@ -577,43 +552,14 @@ body.home .brand-mark {
   background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
 }
 
-/* 机器人舞台 */
+/* 机器人舞台 —— 去掉光晕球、旋转的虚线圈、旋转弧线、四角标记和 UNIT-07 标签，
+   只留 3D 机器人本身。原来那一套是典型的「AI 科技感 HUD」。 */
 .home-visual { position: relative; height: clamp(380px, 60vh, 620px); }
-.visual-aura {
-  position: absolute; inset: 10% 8%;
-  background: radial-gradient(circle at 50% 46%, var(--accent-soft), transparent 62%);
-  filter: blur(34px);
-}
-.visual-rings { position: absolute; inset: 0; pointer-events: none; }
-.visual-rings .ring {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  aspect-ratio: 1; border-radius: 50%;
-}
-.visual-rings .r1 {
-  width: 68%; max-width: 520px; border: 1px dashed color-mix(in srgb, var(--accent) 34%, transparent);
-  animation: home-spin 60s linear infinite;
-}
-.visual-rings .r2 { width: 86%; max-width: 640px; border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent); }
-.visual-rings .r3 {
-  width: 48%; max-width: 380px; border: 2px solid transparent;
-  border-top-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  border-right-color: color-mix(in srgb, var(--accent-2) 35%, transparent);
-  animation: home-spin 16s linear infinite reverse;
-  filter: drop-shadow(0 0 10px var(--accent-soft));
-}
-@keyframes home-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.visual-aura { display: none; }
+.visual-rings { display: none; }
 .home-visual .stage-canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; }
-.visual-corner { position: absolute; width: 22px; height: 22px; border: 0 solid color-mix(in srgb, var(--accent) 55%, transparent); z-index: 3; pointer-events: none; }
-.visual-corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
-.visual-corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
-.visual-corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
-.visual-corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
-.visual-tag {
-  position: absolute; z-index: 3; font-family: var(--mono); font-size: 10px;
-  letter-spacing: 1.8px; color: var(--muted); line-height: 1.6; pointer-events: none;
-}
-.visual-tag span { display: block; color: var(--accent-3); opacity: .9; }
-.visual-tag.tag-tl { top: 10px; left: 14px; }
+.visual-corner { display: none; }
+.visual-tag { display: none; }
 .visual-tag.tag-br { bottom: 10px; right: 14px; text-align: right; }
 
 /* 降级 SVG 机器人（放进舞台内） */
@@ -628,8 +574,9 @@ body.home .stage-fallback .robot-stage { width: 190px; max-width: 46%; margin: 0
 .home-section { padding: 26px 0 8px; scroll-margin-top: 76px; }
 .home-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 26px 0 18px; }
 .home-sec-eyebrow {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 2.6px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .5px;
   color: var(--accent); font-weight: 600; margin: 0 0 6px;
+  text-transform: none;
 }
 .home-sec-head h2 { font-size: clamp(22px, 3vw, 30px); margin: 0; letter-spacing: -.5px; }
 .home-more {
@@ -698,9 +645,9 @@ body.home .stage-fallback .robot-stage { width: 190px; max-width: 46%; margin: 0
   color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   background: var(--accent-soft); transition: .2s;
 }
-.hproj-link:hover { background: var(--accent); color: #06101f; text-decoration: none; }
-.hproj-link.primary { color: #04101f; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
-.hproj-link.primary:hover { box-shadow: 0 8px 22px var(--accent-soft); color: #04101f; }
+.hproj-link:hover { background: var(--accent); color: #fff; text-decoration: none; }
+.hproj-link.primary { color: #fff; background: var(--accent); border-color: transparent; }
+.hproj-link.primary:hover { color: #fff; }
 
 /* 首页页脚 */
 .home-footer { margin-top: 48px; border-top: 1px solid var(--border-soft); padding: 22px 0 30px; }
