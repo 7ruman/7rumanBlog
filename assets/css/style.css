@@ -62,7 +62,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+/* 横向溢出防护放在根元素上：html 的 overflow 不影响 position:fixed 元素的包含块
+   （fixed 永远相对视口），所以背景层能铺满全屏。 */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -389,9 +391,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* =========================================================
-   首页：整屏 3D 机器人（独立落地页，无滚动）
+   首页：整屏 3D 机器人（独立落地页，无滚动）—— 已废弃，
+   现在首页是可滚动的，height/overflow 交给后面那条 body.home 规则。
+   这里只保留头部透明相关，避免 overflow:hidden 把 fixed 背景层困在 body 里。
    ========================================================= */
-body.home { height: 100vh; height: 100dvh; overflow: hidden; }
 body.home .site-header { position: fixed; left: 0; right: 0; background: transparent; border-bottom: 0; backdrop-filter: none; }
 body.home .brand-name, body.home .nav a { text-shadow: 0 1px 14px color-mix(in srgb, var(--bg) 70%, transparent); }
 
@@ -455,8 +458,12 @@ body.home {
   --code-bg: #0c0e12;
   height: auto;
   min-height: 100vh;
-  overflow-x: clip;
-  overflow-y: visible;
+  /* 不要用 overflow-x: clip + overflow-y: visible 这一对：
+     按 CSS 规范当两轴不同时 visible 会计算成 auto，而 overflow 非 visible
+     会让 body 成为 position:fixed 后代的包含块 —— .jarvis-bg 的 inset:0
+     就变成相对 body 而不是视口，背景层铺不满全屏。
+     防横向溢出改用 html 上的 overflow-x: clip（html 上不会影响 fixed 包含块）。 */
+  overflow: visible;
   /* 首页有 JARVIS 背景层（position:fixed; z-index:-1），body 若是实色底会把它整个盖住，
      所以首页 body 透明，让视频成为真正的底 */
   background-color: transparent;
