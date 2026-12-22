@@ -736,7 +736,8 @@ window.__PROJECTS__ = [
         "三步验证均已实测通过：算法单元测试 10/10 PASS、V/f 开环仿真 213 rpm vs 同步 214 rpm、FOC 双闭环仿真 1000 rpm 精确命中且负载后无静差。",
         "PI 参数整定按带宽法算好：ωc = 2π·fc（fc 取开关频率的 1/10），Kp = L·ωc、Ki = R·ωc；2808 参数代入得 Kp=0.151、Ki=628，电流环 80 µs 内跟踪给定（约 1.6 个 PWM 周期）。",
         "电机参数软件辨识两条路线：ST Motor Profiler（MCSDK Workbench 6.3.2，HIL 自动辨识 Rs/Ld/Lq/ψm/Ke/J/B）与 MATLAB 最小二乘数据拟合（无 Profiler 时兜底）。",
-        "MATLAB 纯脚本仿真（pmsm_model / foc_closedloop / run_all），含分级硬件实验 L0–L4：V/f 开环 → IF 电流闭环 → SMO 无感观测 → FOC 双闭环。"
+        "MATLAB 纯脚本仿真（pmsm_model / foc_closedloop / run_all），含分级硬件实验 L0–L4：V/f 开环 → IF 电流闭环 → SMO 无感观测 → FOC 双闭环。",
+        "C 语言实现：clarke/park/svpwm/pid 全部手写，结构体 + 指针 + 位操作，无动态内存分配，可移植到不同 MCU。"
       ],
       "嵌入式": [
         "纯 C 算法库实现（G431 带 FPU）：定点/浮点兼容，采样链参数（采样电阻/运放增益/ADC 零点）集中在 foc_config.h 配置。",
@@ -771,7 +772,8 @@ window.__PROJECTS__ = [
         "把 SOEM EtherCAT 主站移植到 STM32H743：ec_config_init → ec_configdc（DC 分布式时钟）→ ec_config_map(IOmap) 完成从站配置与 PDO 映射。",
         "实现 CiA402 伺服驱动器对象字典与 PDO 映射：SDO 写 0x1C12（同步管理器分配）与 0x1600（RxPDO 映射）——0x6040 控制字、0x607A 目标位置、0x60FF 目标速度、0x6060 运行模式。",
         "实现 CiA402 状态机：读 0x6041 状态字（0x0631/0x0633/0x1637 等），按 startup_step 走 禁止接通→接通→使能→运行 的切换流程。",
-        "周期过程数据：ec_send_processdata / ec_receive_processdata 收发 PDO，wkc 校验；伺服使能与目标位置下发（csp 周期同步位置模式）。"
+        "周期过程数据：ec_send_processdata / ec_receive_processdata 收发 PDO，wkc 校验；伺服使能与目标位置下发（csp 周期同步位置模式）。",
+        "C 语言实现协议对接：结构体 + 指针直接映射 PDO 内存，位操作读写控制字/状态字。"
       ],
       "嵌入式": [
         "STM32H743 + LAN8742 PHY：ec_port 接到 CubeMX 的 HAL_ETH_ 接口，ETH MAC/PHY 驱动对接。",
@@ -806,12 +808,54 @@ window.__PROJECTS__ = [
       "电机": [
         "FOC 三阶段例程：VF 开环（按键 SW3 启停）→ IF 电流闭环 → FSMO 无感观测（滑模），逐步从开环走到无感 FOC。",
         "ST-MCSDK 6.3.2 FOC 工程（Encoder + STO）在 2808 航模电机上调通；含 ABZ 编码器、STO（安全转矩关断）与 Profiler 观测。",
-        "开发板原理图与用户手册对照，理解电流采样链（采样电阻+运放）、栅极驱动与保护电路。"
+        "开发板原理图与用户手册对照，理解电流采样链（采样电阻+运放）、栅极驱动与保护电路。",
+        "C 语言实现 FOC 例程：电流采样、PWM 输出与状态机，位操作配置定时器与 ADC。"
       ],
       "嵌入式": [
         "STM32G431RBT6 的 FOC 硬件平台：电流采样、PWM 调制、编码器/Hall 接口；USART2 串口调试。",
         "Keil / ST 电机库两条开发链路都跑通，对比 MCSDK 黑盒与手写 FOC 的差异。",
         "STO 安全转矩关断与故障保护；按键启停、状态指示等调试功能。"
+      ]
+    }
+  },
+  {
+    "name": "BMS 电池管理系统（bq769x0 驱动）",
+    "category": "电机与控制",
+    "desc": "基于 TI bq76920/30/40 的电池管理系统驱动：软件 I2C + CRC8 通信，电芯电压/温度/电流采集、SOC 计算、被动均衡与过压/欠压/过流/短路保护。",
+    "tags": [
+      "BMS",
+      "bq769x0",
+      "STM32F1",
+      "RT-Thread",
+      "I2C",
+      "CRC8",
+      "SOC",
+      "电池保护"
+    ],
+    "path": "D:\\Project\\BMS",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "嵌入式",
+      "电机"
+    ],
+    "notes": {
+      "嵌入式": [
+        "实现 bq769x0 驱动（C 语言）：软件 I2C 读写寄存器（含 CRC8 校验，CRC_KEY=0x07），支持单字节/字/块读写；无动态内存分配，用结构体与指针做寄存器组管理。",
+        "搭建采集链路：BQ769X0_UpdateCellVolt 电芯电压、UpdateTsTemp 热敏电阻温度（含 NTC 换算）、UpdateCurrent 电流（5mΩ 分流电阻）、UpadteBatVolt 总电压、UpdateDieTemp 芯片温度。",
+        "实现保护与中断：过流 OCD（2.2 A · 5 mΩ → 11 mV 阈值）、短路 SCD（10 A → 50 mV）、过压 OVD/欠压 UVD 延时配置；ALERT 引脚 EXTI 中断 + HAL_GPIO_EXTI_Callback 报警回调（AlertOps）验证通过。",
+        "实现 SOC 计算：三元锂电芯开路电压-电量表（重新排序）+ 二分查找算法；被动均衡 BQ769X0_CellBalanceControl 与充放电 MOS 控制 ControlDSGOrCHG。",
+        "搭建平台：STM32F1xx HAL + RT-Thread（rt_thread_mdelay 延时 / rtdbg 日志，任务调度与延时）；板级配置 bms_config.h；配套 Qt 上位机 bmsUI。"
+      ],
+      "电机": [
+        "实现电池管理系统（bq76920/30/40 驱动）：电芯电压/电流/温度采集 → 过压欠压过流过温保护 → 充放电 MOS 通断控制，配合电机驱动的母线供电保护。",
+        "设计电流采样与阈值计算：按分流电阻 5 mΩ 换算 OCD/SCD 阈值（OCD 11 mV / SCD 50 mV），与电机驱动过流保护配合验证通过。",
+        "实现 SOC 估算：三元锂电芯开路电压查表 + 二分查找算法，为整机能量管理与续航估算提供数据。",
+        "实现被动均衡（BQ769X0_CellBalanceControl）与充放电 MOS 控制（ControlDSGOrCHG），配合 BMS 保护的电池充放电管理。",
+        "RT-Thread 任务调度：用 rt_thread_mdelay 做 BMS 采集周期延时、rtdbg 输出日志；任务间用信号量/消息队列同步，保障电池数据采集与保护动作的实时性。",
+        "C 语言实现：结构体 + 指针做寄存器组管理，位操作配置保护阈值与状态位。"
       ]
     }
   }
