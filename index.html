@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>7ruman · 技术博客</title>
 <meta name="description" content="嵌入式 · 机器人 · 电机控制 — 7ruman 的技术笔记" />
-<link rel="stylesheet" href="assets/css/style.css?v=19" />
+<link rel="stylesheet" href="assets/css/style.css?v=20" />
 <link rel="stylesheet" href="assets/css/lucian.css?v=4" />
-<link rel="stylesheet" href="assets/css/jarvis.css?v=1" />
+<link rel="stylesheet" href="assets/css/jarvis.css?v=2" />
 </head>
 <body class="home">
 
-<!-- HUD 装饰层（四角枢轴 + 顶部金线），纯视觉，pointer-events 关闭 -->
+<!-- HUD 装饰层：状态条 + 四角枢轴 + 金线 + 铭牌，纯视觉，pointer-events 关闭 -->
+<div class="hud-statusbar" aria-hidden="true">
+  <span class="hud-mark"><span class="hud-led"></span>J.A.R.V.I.S. // OPERATIONS</span>
+  <span class="hud-rest">7RUMAN · ONLINE</span>
+</div>
 <div class="hud-corners" aria-hidden="true"><i></i><i></i></div>
 <div class="hud-rule" aria-hidden="true"></div>
+<div class="hud-badge" aria-hidden="true">MARK VII · HUD</div>
 
 <!-- 背景层：网格 + 辉光 + 扫描线 -->
 <div class="home-bg" aria-hidden="true">
@@ -59,6 +64,8 @@
 
     <!-- 线框机器人舞台（去掉光晕球 / 旋转光圈 / 四角标 / UNIT-07 标签，只留 3D 本体） -->
     <div class="home-visual" id="stage" aria-label="线框机器人，跟随鼠标转动头部">
+      <!-- JARVIS 赤金 reactor 环：4 圈嵌套，内芯呼吸（纯装饰） -->
+      <div class="hero-reactor" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <canvas id="robot3d" class="stage-canvas" aria-hidden="true"></canvas>
       <!-- 降级：Three.js 不可用时显示内置 SVG 机器人 -->
       <div class="hero--robot stage-fallback" id="robotFallback" hidden>
