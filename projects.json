@@ -706,5 +706,110 @@
       ]
     },
     "role": "独立完成"
+  },
+  {
+    "name": "BLDC/PMSM FOC 上手项目（手写算法库）",
+    "category": "电机与控制",
+    "desc": "一套动手型电机控制项目：手写 FOC 算法库（clarke/park/svpwm/pid/foc）+ PC 单元测试 + MATLAB 仿真 + 分级硬件实验，配套 X-STAR-S STM32G431 FOC 驱动板 + 2808 航模电机。",
+    "tags": [
+      "FOC",
+      "BLDC",
+      "PMSM",
+      "SVPWM",
+      "MATLAB",
+      "Simulink",
+      "STM32G431",
+      "C"
+    ],
+    "path": "D:\\BLDC_FOC_Startup",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "电机",
+      "嵌入式"
+    ],
+    "notes": {
+      "电机": [
+        "手写 FOC 算法库（纯 C + float，不依赖 MCSDK 黑盒）：clarke / park / svpwm / pid / foc 五大模块，逐行中文注释，换 MCU 只需改 foc_config.h。",
+        "三步验证均已实测通过：算法单元测试 10/10 PASS、V/f 开环仿真 213 rpm vs 同步 214 rpm、FOC 双闭环仿真 1000 rpm 精确命中且负载后无静差。",
+        "MATLAB 纯脚本仿真（pmsm_model / foc_closedloop / run_all），含 PI 参数整定、电机参数软件辨识（离线拟合 Rs/Ld/Lq/磁链）。",
+        "分级硬件实验 L0–L4：从 V/f 开环、IF 电流闭环、SMO 无感观测到 FOC 双闭环，配合 X-STAR-S STM32G431RBT6 驱动板 + 2808 航模电机；配套 3 篇理论文档（核心原理 / PI 整定 / 参数辨识）。"
+      ],
+      "嵌入式": [
+        "纯 C 算法库实现：定点/浮点兼容，采样链参数（采样电阻/运放增益/ADC 零点）集中在 foc_config.h 配置。",
+        "PC 端单元测试（gcc）验证 clarke/park/svpwm/pid 各模块，先跑通数学再上硬件。",
+        "STM32G431 带 FPU 的移植与硬件实验：PWM 输出、ADC 采样、编码器/Hall 接口；安全优先（限流电源、卸负载、逐步上电）。"
+      ]
+    }
+  },
+  {
+    "name": "STM32H7 EtherCAT 电机主站",
+    "category": "电机与控制",
+    "desc": "STM32H743 + SOEM 1.3.0 的 EtherCAT 电机控制主站（Keil MDK 工程 SOEM_STM32H7）：LAN8742 PHY 驱动、usart2 调试口、EtherCAT 从站对象字典与 PDO 映射。",
+    "tags": [
+      "SOEM",
+      "EtherCAT",
+      "STM32H743",
+      "Keil MDK",
+      "CAN",
+      "电机控制"
+    ],
+    "path": "D:\\motor\\02_STM32H7_MOTOR",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "电机",
+      "嵌入式"
+    ],
+    "notes": {
+      "电机": [
+        "把 SOEM EtherCAT 主站移植到 STM32H743，实现电机驱动器的周期性过程数据通信与 PDO 映射。",
+        "从站扫描、配置与状态机（INIT→PREOP→SAFEOP→OP）完整流程；对象字典与 PDO 映射代码自研。",
+        "伺服驱动器侧控制链路：力矩环/速度环/位置环三环串联，PID 参数整定与抗积分饱和；配合编码器/霍尔反馈做换相与转速估算。"
+      ],
+      "嵌入式": [
+        "STM32H743 + FreeRTOS：替换 SOEM 的 OS 抽象层（定时器/线程/网卡）为 MCU 实现；ec_port 接到 CubeMX 的 HAL_ETH_ 接口。",
+        "LAN8742 PHY 驱动与 ETH MAC 初始化；网络中断与实时任务优先级处理，保证主站周期不被阻塞。",
+        "Keil MDK 工程（SOEM_STM32H7.uvprojx）、J-Link 下载调试、USART2 调试输出；core 层含 eth/gpio/tim/usart 外设初始化。"
+      ]
+    }
+  },
+  {
+    "name": "X-STAR-S STM32G4 FOC 开发板例程",
+    "category": "电机与控制",
+    "desc": "X-STAR-S STM32G431 FOC 开发板 V103 例程集：MCSDK 6.3.2 FOC 工程（2808 航模电机）、FOC VF/IF/FSMO 三阶段例程、ABZ 编码器与 STO 功能、原理图与用户手册。",
+    "tags": [
+      "STM32G431",
+      "FOC",
+      "MCSDK",
+      "Encoder",
+      "SMO",
+      "开发板"
+    ],
+    "path": "D:\\FOC\\X-STAR-S_G431_FOC_BLDC_V103",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "电机",
+      "嵌入式"
+    ],
+    "notes": {
+      "电机": [
+        "FOC 三阶段例程：VF 开环（按键 SW3 启停）→ IF 电流闭环 → FSMO 无感观测（滑模），逐步从开环走到无感 FOC。",
+        "ST-MCSDK 6.3.2 FOC 工程（Encoder + STO）在 2808 航模电机上调通；含 ABZ 编码器、STO 功能与 Profiler 观测。",
+        "开发板原理图与用户手册对照，理解电流采样链、栅极驱动与保护电路。"
+      ],
+      "嵌入式": [
+        "STM32G431RBT6 的 FOC 硬件平台：电流采样（采样电阻+运放）、PWM 调制、编码器/Hall 接口。",
+        "Keil / ST 电机库两条开发链路都跑通，对比 MCSDK 黑盒与手写 FOC 的差异。",
+        "STO（安全转矩关断）与故障保护；按键启停、状态指示等调试功能。"
+      ]
+    }
   }
 ]
