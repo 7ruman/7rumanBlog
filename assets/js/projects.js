@@ -433,33 +433,47 @@
     const html =
       '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">' +
       "<title>项目简历</title><style>" +
-      "@page{size:A4;margin:14mm}*{box-sizing:border-box}" +
-      "body{font:14px/1.72 -apple-system,\"Segoe UI\",\"Microsoft YaHei\",sans-serif;color:#17181c;margin:0;padding:18px 22px;max-width:820px}" +
-      "h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}" +
-      ".meta{color:#8a877e;font-size:12.5px;margin-bottom:14px}" +
-      ".dirline{background:#faf7f0;border:1px solid #e8e1d2;border-left:3px solid #b07a2a;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:16px;font-size:13px;line-height:1.7}" +
+      "@page{size:A4;margin:12mm}*{box-sizing:border-box}" +
+      "body{font:13px/1.62 -apple-system,\"Segoe UI\",\"Microsoft YaHei\",sans-serif;color:#17181c;margin:0;padding:14px 18px;max-width:800px}" +
+      "h1{font-size:20px;margin:0 0 3px;letter-spacing:.5px}" +
+      ".meta{color:#8a877e;font-size:11.5px;margin-bottom:10px}" +
+      ".dirline{background:#faf7f0;border:1px solid #e8e1d2;border-left:3px solid #b07a2a;border-radius:0 6px 6px 0;padding:8px 12px;margin-bottom:12px;font-size:12px;line-height:1.6}" +
       ".dirline b{color:#8a5510}" +
-      ".proj{border:1px solid #e6e3dc;border-radius:8px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid}" +
-      ".proj-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}" +
-      ".idx{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#b07a2a;color:#fff;font-size:12px;align-items:center;justify-content:center;flex-shrink:0}" +
-      ".proj-h h3{font-size:15px;margin:0}" +
-      ".cat{font-size:11.5px;color:#8a877e;background:#f2efe8;border-radius:999px;padding:1px 8px}" +
-      ".desc{margin:0 0 7px;font-size:13.5px;color:#333}" +
-      ".tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}" +
-      ".tag{font-size:11px;background:#f2efe8;color:#726d61;border-radius:4px;padding:1px 7px}" +
+      // 允许跨页拆开（原来 page-break-inside:avoid 会把整块卡片推到下一页 → 前面留白）
+      ".proj{border:1px solid #e6e3dc;border-radius:6px;padding:9px 11px;margin-bottom:7px}" +
+      ".proj-h{display:flex;align-items:center;gap:7px;margin-bottom:4px;break-after:avoid;page-break-after:avoid}" +
+      ".idx{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#b07a2a;color:#fff;font-size:11.5px;align-items:center;justify-content:center;flex-shrink:0}" +
+      ".proj-h h3{font-size:14px;margin:0}" +
+      ".cat{font-size:11px;color:#8a877e;background:#f2efe8;border-radius:999px;padding:1px 7px}" +
+      ".desc{margin:0 0 5px;font-size:12.5px;color:#333}" +
+      ".tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}" +
+      ".tag{font-size:10.5px;background:#f2efe8;color:#726d61;border-radius:4px;padding:1px 6px}" +
       ".tag.on{background:#b07a2a;color:#fff}" +
-      ".focus-p{margin:0 0 6px;font-size:13px;line-height:1.78}" +
+      ".focus-p{margin:0 0 4px;font-size:12.5px;line-height:1.7;orphans:2;widows:2}" +
       ".focus-p b{color:#8a5510}" +
-      ".desc.muted{color:#8a877e;font-size:12.5px}" +
-      ".tag2{font-size:11px;background:#f5f2ec;color:#726d61;border-radius:4px;padding:1px 7px}" +
-      ".repo{font-size:11.5px;color:#8a877e;font-family:ui-monospace,Consolas,monospace;word-break:break-all}" +
-      ".print-btn{position:fixed;top:14px;right:16px;padding:8px 16px;border:0;border-radius:8px;background:#b07a2a;color:#fff;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(176,122,42,.3)}" +
-      "@media print{.print-btn{display:none}body{padding:0}}" +
+      ".desc.muted{color:#8a877e;font-size:12px}" +
+      ".tag2{font-size:10.5px;background:#f5f2ec;color:#726d61;border-radius:4px;padding:1px 6px}" +
+      ".repo{font-size:11px;color:#8a877e;font-family:ui-monospace,Consolas,monospace;word-break:break-all}" +
+      ".skill{margin:0 0 10px;font-size:11.5px;line-height:1.9;color:#444}" +
+      ".skill b{color:#8a5510;font-size:12px}" +
+      ".print-btn{position:fixed;top:12px;right:14px;padding:7px 14px;border:0;border-radius:7px;background:#b07a2a;color:#fff;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(176,122,42,.3)}" +
+      "@media print{.print-btn{display:none}body{padding:0;max-width:none}.proj{break-inside:auto;page-break-inside:auto}ul,ol{break-inside:auto}h1,.proj-h{break-after:avoid;page-break-after:avoid}}" +
       "</style></head><body>" +
       '<button class="print-btn" onclick="window.print()">打印 / 另存为 PDF</button>' +
       "<h1>项目简历</h1>" +
       '<div class="meta">7ruman ｜ 项目 ' + sel.length + " 个 ｜ 导出日期 " + dateStr + "</div>" +
       (dirLine ? '<div class="dirline"><b>方向：</b>' + esc2([...dirs].join(" · ")) + "<br>" + esc2(dirLine) + "</div>" : "") +
+      // 技能栈：把选中项目的 tags 汇总去重，让第一页不空
+      (() => {
+        const set = new Set();
+        sel.forEach((p) => (p.tags || []).forEach((t) => set.add(t)));
+        const list = [...set];
+        return list.length
+          ? '<div class="skill"><b>技能栈：</b>' +
+              list.map((t) => '<span class="tag2">' + esc2(t) + "</span>").join(" ") +
+            "</div>"
+          : "";
+      })() +
       items +
       "</body></html>";
 
