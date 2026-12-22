@@ -213,21 +213,87 @@
   box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-/* ---------- 按钮：金底黑字 + 红金 hover ---------- */
-.btn-primary {
-  background: var(--accent);
-  color: #120c04;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 26%, transparent);
-}
-.btn-primary:hover {
-  background: var(--gold-hi, var(--accent));
-  box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 40%, transparent);
-}
+/* ---------- 按钮：JARVIS 金边玻璃 + 金字 + 发光点 ----------
+   不是实心金块。参考 JARVIS 的「新会话」按钮语法：
+   金 12%→5% 渐变玻璃底 + 24% 金边 + 金字 + 内顶高光。 */
+.btn-primary,
 .btn-ghost {
-  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(180deg, rgba(255, 196, 107, .12), rgba(255, 196, 107, .05));
+  color: var(--gold-hi, var(--accent));
+  border: 1px solid rgba(255, 196, 107, .24);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 8px 20px rgba(0, 0, 0, .18);
+  transition: border-color .2s ease, box-shadow .2s ease, filter .2s ease, transform .2s ease;
 }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary:hover,
+.btn-ghost:hover {
+  border-color: rgba(255, 196, 107, .55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 8px 24px rgba(0, 0, 0, .22),
+    0 0 0 1px rgba(255, 196, 107, .18),
+    0 0 18px rgba(255, 196, 107, .22);
+  filter: brightness(1.08);
+  color: var(--gold-hi, var(--accent));
+}
+.btn-primary:active,
+.btn-ghost:active { transform: scale(.985); }
+/* 主按钮左上角一枚金色反应堆小点（JARVIS 新会话按钮的 ::before 语法） */
+.btn-primary::before {
+  content: "";
+  position: absolute; left: 10px; top: 50%;
+  width: 14px; height: 14px; transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 196, 107, .50);
+  background: radial-gradient(circle at 34% 28%, rgba(255, 216, 154, .34), rgba(255, 196, 107, .08) 58%, rgba(8, 10, 14, .18));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), inset 0 -2px 4px rgba(0, 0, 0, .28), 0 0 10px rgba(255, 196, 107, .14);
+  pointer-events: none;
+}
+.btn-primary { padding-left: 30px; }
+.btn-primary:hover::before {
+  border-color: rgba(255, 196, 107, .78);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .28), inset 0 -2px 4px rgba(0, 0, 0, .28), 0 0 16px rgba(255, 196, 107, .35);
+}
+/* 首页 hero 按钮：style.css 里 .home-actions .btn 优先级更高，这里要补回来 */
+.home-actions .btn-primary { padding-left: 32px; }
+.home-actions .btn-ghost { background: linear-gradient(180deg, rgba(255, 196, 107, .10), rgba(255, 196, 107, .04)); }
+[data-theme="light"] .home-actions .btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .46));
+}
+
+/* ---- 昼面：白玻璃按钮 + 深金边 + 深金字 ---- */
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .46));
+  color: #8f5500;
+  border-color: rgba(169, 102, 0, .30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    0 4px 14px rgba(10, 14, 20, .10);
+}
+[data-theme="light"] .btn-primary:hover,
+[data-theme="light"] .btn-ghost:hover {
+  border-color: rgba(169, 102, 0, .55);
+  color: #7a4a00;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    0 4px 18px rgba(10, 14, 20, .14),
+    0 0 0 1px rgba(169, 102, 0, .14);
+  filter: brightness(1.02);
+}
+[data-theme="light"] .btn-primary::before {
+  border-color: rgba(169, 102, 0, .45);
+  background: radial-gradient(circle at 34% 28%, #ffffff, #f4e8d2 58%, #e6d5b6);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(120, 80, 20, .12), 0 0 10px rgba(169, 102, 0, .12);
+}
+[data-theme="light"] .btn-primary:hover::before {
+  border-color: rgba(169, 102, 0, .70);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(120, 80, 20, .12), 0 0 16px rgba(169, 102, 0, .22);
+}
 
 /* =====================================================================
    组件级配色层：亮暗两套都按 JARVIS 赤金 HUD 的组件语法重刷
