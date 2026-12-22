@@ -907,5 +907,307 @@
         "C 语言实现：结构体 + 指针做寄存器组管理，位操作配置保护阈值与状态位。"
       ]
     }
+  },
+  {
+    "name": "hyBot 轮式拣选机器人",
+    "category": "机器人系统",
+    "desc": "Jetson AGX Orin + STM32H743ZI + ROS 2 Humble 的拣选机器人：三端分工（VMware 开发机 / Jetson 实机 / Windows 烧录）、picking 拣选链路与架构文档。",
+    "tags": [
+      "ROS2 Humble",
+      "Jetson AGX Orin",
+      "STM32H743",
+      "picking",
+      "Docker",
+      "RViz"
+    ],
+    "path": "https://github.com/7ruman/hyBot",
+    "repo": "https://github.com/7ruman/hyBot",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "机器人整机",
+      "导航",
+      "嵌入式",
+      "视觉"
+    ],
+    "notes": {
+      "机器人整机": [
+        "独立搭建 Jetson AGX Orin + STM32H743ZI + ROS 2 Humble 的拣选机器人项目：三端分工（VMware Ubuntu 开发 / Jetson 实机 / Windows 固件烧录），含 Docker 环境与一键配置脚本。",
+        "设计 hybot_bringup 功能包与 launch（bringup / display / picking），config 下分 network / picking / robot / stm32 四份配置；输出机器人软件架构图与拣选 roadmap 文档。",
+        "环境可复现：check_vm_env / setup_vm_all / verify_hybot 校验脚本 + sessions 开发日志，换机可一键重建环境。"
+      ],
+      "导航": [
+        "ROS 2 Humble 下搭 picking 拣选链路启动包（picking.launch.py）与 RViz 配置，配合 bringup 拉通实机节点。",
+        "配置管理：network / picking / robot 独立 YAML，参数化网络与任务配置。"
+      ],
+      "嵌入式": [
+        "STM32H743ZI 固件侧与 Jetson 联动：stm32.yaml 配置、固件烧录流程（firmware/README）。",
+        "开发环境一键脚本：install_ros2_humble.sh / setup_env.sh，把 ROS 2 安装与工作空间构建自动化。"
+      ],
+      "视觉": [
+        "拣选任务的视觉与平台架构：平台架构文档（Jetson / STM32 / VMware / Windows 四张详细架构图）。"
+      ]
+    }
+  },
+  {
+    "name": "语音副驾 voice-copilot",
+    "category": "AI 智能体",
+    "desc": "本地语音副驾：WASAPI 回环采集系统输出（只听对方），本地 faster-whisper 转写 + 大模型实时生成可照念的回答，音频不出本机。",
+    "tags": [
+      "WASAPI",
+      "faster-whisper",
+      "LLM",
+      "本地部署",
+      "Python",
+      "音频回环"
+    ],
+    "path": "https://github.com/7ruman/voice-copilot",
+    "repo": "https://github.com/7ruman/voice-copilot",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "大模型",
+      "AI Agent"
+    ],
+    "notes": {
+      "大模型": [
+        "本地语音副驾：WASAPI 回环采集系统输出流（不是麦克风），本地 faster-whisper 转写 → 碎句合并 → 大模型生成可直接照念的回答。",
+        "核心设计：只听对方不听自己；音频不出本机（本地转写），支持大模型多路对比与模型切换。",
+        "工程化：启动/安装依赖/GPU 加速 bat 一键脚本、selftest 自检、模型对比工具。"
+      ],
+      "AI Agent": [
+        "实时链路：音频采集 → 转写 → 提问识别 → 大模型生成回答 → 置顶控制台展示，全流程本地化。",
+        "工具与调试：probe_web / llm_web / mock_chat 页面做验证与对比，模型对比脚本评估不同 LLM 的回复质量。"
+      ]
+    }
+  },
+  {
+    "name": "AS6500 TDC 驱动",
+    "category": "嵌入式 ECU",
+    "desc": "AS6500 时间数字转换器（TDC）的 C 驱动：SPI 通信接口、全部寄存器读写、测量启动/停止、四通道数据读取、超时与中断回调。",
+    "tags": [
+      "AS6500",
+      "TDC",
+      "SPI",
+      "C",
+      "驱动开发",
+      "中断"
+    ],
+    "path": "https://github.com/7ruman/myPrjs",
+    "repo": "https://github.com/7ruman/myPrjs",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "嵌入式"
+    ],
+    "notes": {
+      "嵌入式": [
+        "AS6500 时间数字转换器（TDC）驱动：完整 SPI 通信接口实现，支持全部寄存器读写操作。",
+        "测量控制：测量启动/停止控制、四通道数据读取、可配置超时时间与测量参数、中断回调机制。",
+        "C 驱动封装：AS6500_Instance 结构体 + AS6500_Init 初始化 + API 调用；配套 main.c 示例使用代码。"
+      ]
+    }
+  },
+  {
+    "name": "点光源 pointlight",
+    "category": "硬件设计",
+    "desc": "点光源控制器（FPGA 实现）：Gowin 高云 FPGA 工程（gw_gao / ao_control 等 RTL），完整源码合成与实现工程。",
+    "tags": [
+      "FPGA",
+      "Gowin",
+      "Verilog",
+      "点光源",
+      "RTL"
+    ],
+    "path": "https://github.com/7ruman/pointlight",
+    "repo": "https://github.com/7ruman/pointlight",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "硬件设计"
+    ],
+    "notes": {
+      "硬件设计": [
+        "点光源控制器 FPGA 实现（Gowin 高云 FPGA）：fpga_project.gprj 工程，含综合/实现与 RTL 源码。",
+        "RTL 设计：ao_control / ao_expression / 参数模块等，构成点光源控制逻辑。",
+        "完整工程：综合与实现产物（gwsynthesis / impl），可直接打开修改与重编译。"
+      ]
+    }
+  },
+  {
+    "name": "通话助手 CallCopilot",
+    "category": "AI 智能体",
+    "desc": "Windows 上位机：微信/钉钉/腾讯会议通话时把对方说的话实时转文字，识别出提问就自动用大模型生成可照念的回答，外语自动翻译成中文。",
+    "tags": [
+      "Python",
+      "语音识别",
+      "LLM",
+      "桌面应用",
+      "实时转写",
+      "翻译"
+    ],
+    "path": "D:\\DSH Desktop\\myprjs\\call-copilot",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "大模型",
+      "AI Agent"
+    ],
+    "notes": {
+      "大模型": [
+        "通话助手 CallCopilot：实时把通话对方的话转成文字，识别出提问就自动用大模型生成可照念的回答；外语自动翻译成中文同时显示。",
+        "界面：深色/浅色双主题、无边框圆角窗口、侧边栏导航、四种页面，通话时置顶不被遮挡。"
+      ],
+      "AI Agent": [
+        "实时链路：通话音频 → 转写 → 提问识别 → 大模型生成回答 → 桌面悬浮窗展示 → 外语翻译。",
+        "工程化：无边框窗口置顶、深色/浅色双主题、截图与文档。"
+      ]
+    }
+  },
+  {
+    "name": "AI 试穿 virtual-tryon",
+    "category": "机器学习",
+    "desc": "拍一张全身照 + 粘贴商品链接，看到自己穿上的样子（比例正确）；一键切换造型与背景；可拖动环绕、能走路的 3D 搭配展示。",
+    "tags": [
+      "AI 试穿",
+      "3D",
+      "图像生成",
+      "比例",
+      "虚拟试穿"
+    ],
+    "path": "D:\\DSH Desktop\\myprjs\\virtual-tryon",
+    "repo": "",
+    "private": true,
+    "status": "planning",
+    "role": "独立完成",
+    "directions": [
+      "机器学习",
+      "视觉"
+    ],
+    "notes": {
+      "机器学习": [
+        "AI 试穿：全身照 + 商品链接 → 生成穿上后的效果；关键难点是比例正确（人体与服装的尺寸对齐）。",
+        "造型与背景一键切换，可拖动环绕、能走路的 3D 搭配展示；当前处于 P0（比例地基）阶段，有 ARCHITECTURE 设计文档。"
+      ],
+      "视觉": [
+        "比例地基：人体关键点与服装尺寸对齐，解决「穿上不像」的比例问题。",
+        "3D 展示：3D 搭配与动作（能走路），可拖动环绕。"
+      ]
+    }
+  },
+  {
+    "name": "stock-tool 选股工具",
+    "category": "Web 与工具",
+    "desc": "A股/美股选股工具：按价格与技术条件从全市场筛出候选名单；Tauri + Web，数据层 + 选股引擎 + 大环境仪表盘 + 三个页面已跑通。",
+    "tags": [
+      "Tauri",
+      "Web",
+      "选股",
+      "Python",
+      "数据",
+      "界面"
+    ],
+    "path": "D:\\DSH Desktop\\myprjs\\stock-tool",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": [
+        "A股/美股选股工具：按价格与技术条件从全市场筛选候选名单，数据层 + 选股引擎 + 大环境仪表盘 + 三个页面已跑通（本机实测真实数据）。",
+        "界面方向 Tauri + Web，苹果风；每步都能看到界面状态。"
+      ]
+    }
+  },
+  {
+    "name": "capability-hub 能力底座",
+    "category": "AI 智能体",
+    "desc": "给 AI agent 用的能力底座：采集 GitHub/arXiv/Crossref/OpenAlex/Semantic Scholar/Hacker News，沉淀 vault 知识库，抓取任意网页转可读文本。",
+    "tags": [
+      "Agent",
+      "采集",
+      "知识库",
+      "检索",
+      "Node.js"
+    ],
+    "path": "D:\\DSH Desktop\\myprjs\\capability-hub",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "AI Agent",
+      "大模型"
+    ],
+    "notes": {
+      "AI Agent": [
+        "能力底座 capability-hub：把「最新外部信息」和「跨会话记忆」变成可随时调用的本地工具，采集 GitHub 新项目 / arXiv 论文 / Crossref / OpenAlex / Semantic Scholar / Hacker News。",
+        "沉淀 vault 知识库：按日期的情报摘要 + 手写笔记 + 自动索引 + 全文检索；任意网页转可读文本并可存档。"
+      ],
+      "大模型": [
+        "知识库与检索：自动索引 + 全文检索，为 agent 提供跨会话记忆与证据。",
+        "信息采集：多源数据（arXiv/Crossref/OpenAlex/语义学者/HN/GitHub）合并去重与来源健康标注。"
+      ]
+    }
+  },
+  {
+    "name": "local-llm 本地模型",
+    "category": "大模型",
+    "desc": "本机可跑的本地大模型结论与使用说明：硬件实测、模型选型与运行方案（Ollama / llama.cpp / vLLM）。",
+    "tags": [
+      "本地模型",
+      "Ollama",
+      "量化",
+      "选型"
+    ],
+    "path": "D:\\DSH Desktop\\myprjs\\local-llm",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "大模型"
+    ],
+    "notes": {
+      "大模型": [
+        "本机可跑模型的实测结论：CPU/内存/GPU（RTX 3070 Ti Laptop 8GB 显存）/磁盘/网络的实测与模型选型。",
+        "运行方案对比与量化建议，含本地 9B 级模型的报告生成分节策略。"
+      ]
+    }
+  },
+  {
+    "name": "team-workbench-ui 团队工作台",
+    "category": "Web 与工具",
+    "desc": "给「机器人研发·团队工作台」加一层现代设计系统与动效；只改表现层，业务逻辑一行没动，数据/权限/接口完全不变。",
+    "tags": [
+      "UI",
+      "设计系统",
+      "动效",
+      "Web",
+      "CSS"
+    ],
+    "path": "D:\\DSH Desktop\\myprjs\\team-workbench-ui",
+    "repo": "",
+    "private": true,
+    "status": "active",
+    "role": "独立完成",
+    "directions": [
+      "工具"
+    ],
+    "notes": {
+      "工具": [
+        "团队工作台 UI 美化插件：给 http://127.0.0.1:8765/ 的「机器人研发·团队工作台」加一层现代设计系统与动效。",
+        "只改表现层，业务逻辑（team.js / library.js / project-hub.js / mobile.js / lan.js / server.py）一行没动，数据、权限、接口完全不变。"
+      ]
+    }
   }
 ]
