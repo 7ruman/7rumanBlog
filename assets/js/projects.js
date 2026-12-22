@@ -420,6 +420,7 @@
           '<div class="proj-h"><span class="idx">' + (i + 1) + "</span>" +
             '<h3>' + esc2(p.name) + "</h3>" +
             '<span class="cat">' + esc2(p.category) + "</span></div>" +
+          (p.role ? '<div class="role">' + esc2(p.role) + "</div>" : "") +
           focus +
           desc +
           '<div class="tags">' + d + t + "</div>" +
@@ -445,6 +446,7 @@
       ".idx{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#b07a2a;color:#fff;font-size:11.5px;align-items:center;justify-content:center;flex-shrink:0}" +
       ".proj-h h3{font-size:14px;margin:0}" +
       ".cat{font-size:11px;color:#8a877e;background:#f2efe8;border-radius:999px;padding:1px 7px}" +
+      ".role{font-size:11.5px;color:#8a5510;font-weight:600;margin:0 0 4px}" +
       ".desc{margin:0 0 5px;font-size:12.5px;color:#333}" +
       ".tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}" +
       ".tag{font-size:10.5px;background:#f2efe8;color:#726d61;border-radius:4px;padding:1px 6px}" +
