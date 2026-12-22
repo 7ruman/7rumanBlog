@@ -247,7 +247,8 @@
   });
 
   // ---- 指针光晕（Lucian #228）：光斑跟着鼠标在卡片边缘走 ----
-  // 用事件委托挂在容器上，卡片重渲染后仍然有效。
+  // 参考 Magic UI 的 Magic Card：**只有鼠标悬停那张卡**有光，别处全静。
+  // 以前 apply() 给每张卡都设了坐标，鼠标一移动满屏卡都在亮，反而廉价。
   (function glow() {
     const box = $("#projects");
     if (!box) return;
@@ -255,14 +256,13 @@
     let raf = 0, last = 0;
     const p = { x: -500, y: -500 };
     let o = 0, oT = 0;
+    let hover = null;              // 当前鼠标下的卡片
     function apply() {
-      const cards = box.querySelectorAll(".lux-glow");
-      Array.prototype.forEach.call(cards, (el) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--cx", (p.x - r.left).toFixed(1) + "px");
-        el.style.setProperty("--cy", (p.y - r.top).toFixed(1) + "px");
-        el.style.setProperty("--o", o.toFixed(3));
-      });
+      if (!hover) return;
+      const r = hover.getBoundingClientRect();
+      hover.style.setProperty("--cx", (p.x - r.left).toFixed(1) + "px");
+      hover.style.setProperty("--cy", (p.y - r.top).toFixed(1) + "px");
+      hover.style.setProperty("--o", o.toFixed(3));
     }
     function frame(now) {
       raf = 0;
@@ -274,10 +274,19 @@
       if (Math.abs(oT - o) > 0.005) raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function setHover(el) {
+      if (hover === el) return;
+      if (hover) { hover.style.setProperty("--o", "0"); }
+      hover = el;
+      if (hover) { hover.style.setProperty("--o", "0"); }
+      o = 0; oT = el ? 1 : 0;
+      kick();
+    }
     box.addEventListener("pointermove", (e) => {
-      p.x = e.clientX; p.y = e.clientY; oT = 1; apply(); kick();
+      p.x = e.clientX; p.y = e.clientY;
+      setHover(e.target.closest(".lux-glow"));
     });
-    box.addEventListener("pointerleave", () => { oT = 0; kick(); });
+    box.addEventListener("pointerleave", () => setHover(null));
   })();
 
   function updateBar() {

@@ -11,46 +11,6 @@
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- 终端轮播 ---------- */
-  (function terminal() {
-    const el = $("#termText");
-    if (!el) return;
-    const lines = [
-      "booting stm32h743 ... [ok]",
-      "foc current loop @ 20kHz ... locked",
-      "ethercat master -> OP state ... 1ms",
-      "ros2 node /robot_state ... online",
-      "git push origin main ... deployed",
-    ];
-    if (reduce) { el.textContent = lines[0]; return; }
-
-    let li = 0, ci = 0, deleting = false;
-    function step() {
-      const line = lines[li];
-      if (!deleting) {
-        ci++;
-        el.textContent = line.slice(0, ci);
-        if (ci >= line.length) {
-          deleting = true;
-          setTimeout(step, 1900);
-          return;
-        }
-        setTimeout(step, 38 + Math.random() * 46);
-      } else {
-        ci--;
-        el.textContent = line.slice(0, ci);
-        if (ci <= 0) {
-          deleting = false;
-          li = (li + 1) % lines.length;
-          setTimeout(step, 260);
-          return;
-        }
-        setTimeout(step, 18);
-      }
-    }
-    setTimeout(step, 500);
-  })();
-
   /* ---------- 最新文章 ---------- */
   fetch("posts.json")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })

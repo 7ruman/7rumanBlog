@@ -312,7 +312,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .proj-cat::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
 .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.proj-card { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 11px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+/* 纸感噪点（Cult UI · Texture Card 的思路）：一张 64px 的 SVG 噪点铺成底纹，
+   比纯色卡面多一层手作感，也不会像渐变那样塑料。零外部依赖。 */
+.proj-card {
+  position: relative; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 11px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
 .proj-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: var(--shadow); }
 .proj-card .pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .proj-card h3 { font-size: 17px; margin: 0; line-height: 1.35; }
@@ -488,22 +495,15 @@ body.home .brand-mark { box-shadow: none; }
 .home-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
 /* ---------- Hero ---------- */
+/* 一屏一个主角：3D 钢铁侠占右侧 62%，文案退到左侧 38%，比之前 53/47 更偏向主体 */
 .home-hero {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: center; gap: 28px;
   min-height: calc(100vh - var(--header-h) - 20px);
   padding: 34px 0 42px;
 }
-.home-eyebrow {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: .5px;
-  color: var(--accent); font-weight: 600; margin: 0 0 20px;
-}
-.home-eyebrow .led {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-/* 呼吸灯动画去掉 —— 一直闪的 LED 是那种「AI 科技感」小细节 */
+/* eyebrow 那一行（README.TXT // …）删了 —— 它是第四五个抢注意力的东西之一 */
+.home-eyebrow { display: none; }
 .home-title {
   font-size: clamp(34px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.02em;
   font-weight: 800; margin: 0 0 20px;
@@ -867,7 +867,7 @@ body.home .stage-fallback .robot-stage { width: 190px; max-width: 46%; margin: 0
               0 2px 6px -2px var(--ux-shadow);
   font-size: 13.5px; font-weight: 600; color: var(--ux-ink);
   transform-origin: 50% 100%;
-  animation: lux-toast-in .62s cubic-bezier(.3,1.42,.52,1) both;
+  animation: lux-toast-in .5s cubic-bezier(.2,1,.3,1) both;
 }
 .lux-toast.is-out { animation: lux-toast-out .3s var(--ux-ease) both; }
 @keyframes lux-toast-in { from { transform: translateY(22px) scale(.94); opacity: 0; } }
