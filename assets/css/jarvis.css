@@ -7,8 +7,8 @@
 /* ---------- 背景层：赤金 HUD 核心影像（视频 + 海报 + 遮罩 + 暗角 + 颗粒 + 扫描线） ---------- */
 .jarvis-bg {
   position: fixed; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
   overflow: hidden; pointer-events: none;
-  contain: strict;
   background: #050608;
 }
 .jarvis-bg .jb-poster,
