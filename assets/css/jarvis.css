@@ -4,13 +4,16 @@
    底黑 + 金 #ffc46b + 赤 #ff3b30 · 玻璃面板 · 四角枢轴 · 呼吸金环
    ===================================================================== */
 
-/* ---------- 背景层：赤金 HUD 核心影像（视频 + 海报 + 遮罩 + 暗角 + 颗粒 + 扫描线） ---------- */
-/* body 的纯色底（--bg）不透明，会把背景层整个盖住：
-   z-index:-1 的元素画在 body 背景「之下」，所以 body 必须是透明的。
-   根元素（html）留一个深色兜底，body 透明后不会露出浏览器默认白底。 */
+/* ---------- 背景层：赤金 HUD 核心影像（视频 + 海报 + 遮罩 + 暗角 + 颗粒 + 扫描线） ----------
+   body 的纯色底不透明会盖住 z-index:-1 的背景层，所以 body 改成透明，
+   根元素（html）留深色兜底。body 上的 background-color 过渡也去掉 ——
+   页面加载时它从实色渐变到透明，0.3 秒里背景层会「闪一下全屏」然后消失。 */
 html { background-color: #050608; }
 body,
-body.home { background-color: transparent; }
+body.home {
+  background-color: transparent;
+  transition: color .3s ease;
+}
 .jarvis-bg {
   position: fixed; inset: 0; z-index: -1;
   width: 100%; height: 100%;

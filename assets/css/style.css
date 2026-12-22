@@ -74,7 +74,8 @@ body {
   text-rendering: optimizeLegibility;
   background-color: var(--bg);
   /* 纯色底 —— 以前那三层蓝紫 radial-gradient 是「AI 感」的主要来源，去掉了 */
-  transition: background-color .3s ease, color .3s ease;
+  /* 只过渡 color：background-color 过渡会让 z-index:-1 的背景层在加载时闪一下然后消失 */
+  transition: color .3s ease;
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
