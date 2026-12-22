@@ -2,8 +2,74 @@
    JARVIS 赤金 HUD 皮肤层
    视觉语言移植自 QIFANAI/dsh-startup-jarvis 的 mark7 预设（MIT）：
    底黑 + 金 #ffc46b + 赤 #ff3b30 · 玻璃面板 · 四角枢轴 · 呼吸金环
-   只取「视觉语法」，不搬它的视频/音频素材（第三方版权），不动排版字号。
    ===================================================================== */
+
+/* ---------- 背景层：赤金 HUD 核心影像（视频 + 海报 + 遮罩 + 暗角 + 颗粒 + 扫描线） ---------- */
+.jarvis-bg {
+  position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+  contain: strict;
+  background: #050608;
+}
+.jarvis-bg .jb-poster,
+.jarvis-bg .jb-video {
+  position: absolute; inset: -4%;
+  width: 108%; height: 108%;
+  object-fit: cover; object-position: 50% 45%;
+  opacity: .92;
+  filter: brightness(.76) contrast(1.08) saturate(1.06);
+  transform: translate3d(var(--jb-px, 0), var(--jb-py, 0), 0) scale(1.03);
+  will-change: transform;
+  pointer-events: none;
+}
+.jarvis-bg .jb-poster {
+  background-size: cover; background-position: 50% 45%;
+  background-image: url("../media/jarvis-bg-poster.jpg");
+  filter: blur(18px) brightness(.76) saturate(1.02);
+}
+.jarvis-bg .jb-video { display: block; }
+
+/* 遮罩：把画面压暗，左上角带一点赤、左下角一点金，中间留出影像 */
+.jarvis-bg .jb-scrim {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(46% 62% at 7% 42%, rgba(255, 59, 48, .10) 0, rgba(255, 59, 48, 0) 70%),
+    radial-gradient(36% 44% at 5% 88%, rgba(255, 196, 107, .06) 0, rgba(255, 196, 107, 0) 70%),
+    radial-gradient(ellipse 88% 78% at 52% 46%, rgba(3, 4, 6, .78) 0, rgba(3, 4, 6, .56) 52%, rgba(3, 4, 6, .16) 82%, rgba(3, 4, 6, 0) 100%),
+    linear-gradient(180deg, rgba(3, 4, 6, .84) 0, rgba(3, 4, 6, .14) 18%, rgba(3, 4, 6, .34) 80%, rgba(3, 4, 6, .86) 100%);
+}
+.jarvis-bg .jb-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 100% at 50% 50%, transparent 38%, rgba(0, 0, 0, .55) 100%);
+}
+.jarvis-bg .jb-grain {
+  position: absolute; inset: 0; opacity: .10; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+.jarvis-bg .jb-scan {
+  position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .4) 0 1px, transparent 1px 3px);
+}
+
+/* 浅色主题：背景变成低饱和的亮雾（跟 JARVIS 的昼面一致） */
+[data-theme="light"] .jarvis-bg .jb-video,
+[data-theme="light"] .jarvis-bg .jb-poster {
+  opacity: .30;
+  filter: brightness(1.04) contrast(1.04) saturate(1.0);
+  mix-blend-mode: luminosity;
+}
+[data-theme="light"] .jarvis-bg .jb-scrim {
+  background:
+    radial-gradient(ellipse 84% 76% at 52% 46%, rgba(233, 237, 241, .50) 0, rgba(233, 237, 241, .30) 55%, rgba(233, 237, 241, .08) 85%, rgba(233, 237, 241, 0) 100%),
+    linear-gradient(180deg, rgba(233, 237, 241, .72) 0, rgba(233, 237, 241, .10) 20%, rgba(233, 237, 241, .24) 80%, rgba(233, 237, 241, .78) 100%);
+}
+[data-theme="light"] .jarvis-bg .jb-vignette {
+  background: radial-gradient(120% 100% at 50% 50%, transparent 42%, rgba(255, 255, 255, .55) 100%);
+}
+[data-theme="light"] .jarvis-bg .jb-grain { mix-blend-mode: multiply; opacity: .06; }
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-bg .jb-video { display: none; }
+}
 
 /* ---------- 四角枢轴：HUD 取景框（纯装饰，pointer-events:none） ---------- */
 .hud-corners { position: fixed; inset: 0; z-index: 2; pointer-events: none; }

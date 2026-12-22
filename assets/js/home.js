@@ -11,6 +11,27 @@
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- JARVIS 背景视频：自动播放 + 轻微视差 ---------- */
+  const bgVideo = $(".jarvis-bg .jb-video");
+  if (bgVideo && !reduce) {
+    bgVideo.muted = true;
+    bgVideo.loop = true;
+    bgVideo.autoplay = true;
+    bgVideo.playsInline = true;
+    const p = bgVideo.play();
+    if (p && typeof p.catch === "function") p.catch(() => { /* 浏览器禁止自动播放：留海报兜底 */ });
+
+    const bg = $(".jarvis-bg");
+    if (bg) {
+      window.addEventListener("pointermove", (e) => {
+        const nx = e.clientX / window.innerWidth - 0.5;
+        const ny = e.clientY / window.innerHeight - 0.5;
+        bg.style.setProperty("--jb-px", (nx * -10).toFixed(2) + "px");
+        bg.style.setProperty("--jb-py", (ny * -7).toFixed(2) + "px");
+      }, { passive: true });
+    }
+  }
+
   /* ---------- 最新文章 ---------- */
   fetch("posts.json")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
