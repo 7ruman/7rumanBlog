@@ -378,9 +378,9 @@
                         '机器学习', '大模型', 'AI Agent', '硬件设计', '工具'];
       const ordered = hitDirs.slice().sort(
         (a, b) => priority.indexOf(a) - priority.indexOf(b));
-      const useDirs = ordered.includes('机器人整机') && ordered.length > 1
-        ? ['机器人整机']
-        : ordered;
+      // 面试岗位着重阐述：选哪个方向就讲哪个方向的侧重；
+      // 多方向时按优先级排序全部展示（去重），不再整机覆盖其它方向。
+      const useDirs = ordered;
 
       const seen = new Set();
       const notesText = [];
@@ -392,7 +392,7 @@
           const t = String(s || '').trim();
           if (!t || seen.has(t)) continue;
           seen.add(t);
-          notesText.push(t);
+          notesText.push({ dir: d, text: t });
         }
       }
 
@@ -400,8 +400,11 @@
         '<span class="tag' + (selectedDirs.has(x) ? " on" : "") + '">' + esc2(x) + "</span>").join("");
       const t = (p.tags || []).map((x) => "<span class=\"tag2\">" + esc2(x) + "</span>").join("");
       // 重点段（按选中方向）+ 原描述兜底
+      // 每条 note 前带方向标签（【导航】等），明确「这段是针对哪个面试岗位写的」
       const focus = notesText.length
-        ? '<ul class="focus">' + notesText.map((x) => "<li>" + esc2(x) + "</li>").join("") + "</ul>"
+        ? '<ul class="focus">' + notesText.map((n) =>
+            "<li>" + (useDirs.length > 1 ? '<b>【' + esc2(n.dir) + "】</b>" : "") + esc2(n.text) + "</li>"
+          ).join("") + "</ul>"
         : "";
       const desc = hitDirs.length
         ? '<p class="desc muted">' + esc2(p.desc) + "</p>"
@@ -425,26 +428,27 @@
       '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">' +
       "<title>项目简历</title><style>" +
       "@page{size:A4;margin:14mm}*{box-sizing:border-box}" +
-      "body{font:14px/1.7 -apple-system,\"Segoe UI\",\"Microsoft YaHei\",sans-serif;color:#1b2436;margin:0;padding:18px 22px;max-width:820px}" +
-      "h1{font-size:22px;margin:0 0 4px}" +
-      ".meta{color:#78818f;font-size:12.5px;margin-bottom:14px}" +
-      ".dirline{background:#f3f7ff;border:1px solid #dbe6f7;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;line-height:1.7}" +
-      ".dirline b{color:#1f3864}" +
-      ".proj{border:1px solid #e2e7f0;border-radius:8px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid}" +
+      "body{font:14px/1.72 -apple-system,\"Segoe UI\",\"Microsoft YaHei\",sans-serif;color:#17181c;margin:0;padding:18px 22px;max-width:820px}" +
+      "h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}" +
+      ".meta{color:#8a877e;font-size:12.5px;margin-bottom:14px}" +
+      ".dirline{background:#faf7f0;border:1px solid #e8e1d2;border-left:3px solid #b07a2a;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:16px;font-size:13px;line-height:1.7}" +
+      ".dirline b{color:#8a5510}" +
+      ".proj{border:1px solid #e6e3dc;border-radius:8px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid}" +
       ".proj-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}" +
-      ".idx{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#1a5fb4;color:#fff;font-size:12px;align-items:center;justify-content:center;flex-shrink:0}" +
+      ".idx{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#b07a2a;color:#fff;font-size:12px;align-items:center;justify-content:center;flex-shrink:0}" +
       ".proj-h h3{font-size:15px;margin:0}" +
-      ".cat{font-size:11.5px;color:#78818f;background:#eef1f7;border-radius:999px;padding:1px 8px}" +
+      ".cat{font-size:11.5px;color:#8a877e;background:#f2efe8;border-radius:999px;padding:1px 8px}" +
       ".desc{margin:0 0 7px;font-size:13.5px;color:#333}" +
       ".tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}" +
-      ".tag{font-size:11px;background:#eef1f7;color:#667;border-radius:4px;padding:1px 7px}" +
-      ".tag.on{background:#1a5fb4;color:#fff}" +
+      ".tag{font-size:11px;background:#f2efe8;color:#726d61;border-radius:4px;padding:1px 7px}" +
+      ".tag.on{background:#b07a2a;color:#fff}" +
       ".focus{margin:0 0 7px;padding-left:18px;font-size:13px;line-height:1.75}" +
       ".focus li{margin-bottom:2px}" +
-      ".desc.muted{color:#78818f;font-size:12.5px}" +
-      ".tag2{font-size:11px;background:#f0f2f6;color:#667;border-radius:4px;padding:1px 7px}" +
-      ".repo{font-size:11.5px;color:#778;font-family:ui-monospace,Consolas,monospace;word-break:break-all}" +
-      ".print-btn{position:fixed;top:14px;right:16px;padding:8px 16px;border:0;border-radius:8px;background:#1a5fb4;color:#fff;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(26,95,180,.3)}" +
+      ".focus li b{color:#8a5510}" +
+      ".desc.muted{color:#8a877e;font-size:12.5px}" +
+      ".tag2{font-size:11px;background:#f5f2ec;color:#726d61;border-radius:4px;padding:1px 7px}" +
+      ".repo{font-size:11.5px;color:#8a877e;font-family:ui-monospace,Consolas,monospace;word-break:break-all}" +
+      ".print-btn{position:fixed;top:14px;right:16px;padding:8px 16px;border:0;border-radius:8px;background:#b07a2a;color:#fff;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(176,122,42,.3)}" +
       "@media print{.print-btn{display:none}body{padding:0}}" +
       "</style></head><body>" +
       '<button class="print-btn" onclick="window.print()">打印 / 另存为 PDF</button>' +
