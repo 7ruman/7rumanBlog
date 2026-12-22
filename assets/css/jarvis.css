@@ -229,20 +229,189 @@
 }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-/* 昼面：金变深了，金底上要白字才够对比（6.06:1 vs 深字 3.08:1） */
-[data-theme="light"] .btn-primary,
+/* =====================================================================
+   组件级配色层：亮暗两套都按 JARVIS 赤金 HUD 的组件语法重刷
+   深色 = 半透黑玻璃 + 金边 + 金发光
+   昼面 = 白玻璃 + 深金边（#a96600 系）+ 白字金底
+   ===================================================================== */
+
+/* ---- 深色：玻璃质感的通用组件底色 ---- */
+.brand-mark {
+  background: linear-gradient(180deg, #ffd89a, #e9a13b);
+  color: #120c04;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 18px rgba(255,196,107,.26);
+}
+.icon-btn {
+  background: rgba(14, 17, 22, .72);
+  border-color: rgba(255, 196, 107, .22);
+  color: var(--text);
+}
+.icon-btn:hover {
+  border-color: rgba(255, 196, 107, .55);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(255,196,107,.18), 0 6px 18px rgba(0,0,0,.4);
+}
+.tag-chip {
+  background: rgba(255, 255, 255, .04);
+  border-color: rgba(255, 196, 107, .18);
+  color: var(--text-soft);
+}
+.tag-chip:hover { color: var(--text); border-color: rgba(255,196,107,.5); }
+.tag-chip.active {
+  background: linear-gradient(180deg, #ffd89a, #e9a13b);
+  border-color: transparent;
+  color: #120c04;
+  box-shadow: 0 4px 14px rgba(255,196,107,.3);
+}
+.dir-chip {
+  background: rgba(255, 255, 255, .04);
+  border-color: rgba(255, 196, 107, .16);
+  color: var(--text-soft);
+}
+.dir-chip:hover { color: var(--text); border-color: rgba(255,196,107,.5); }
+.dir-chip.on {
+  background: linear-gradient(180deg, #ffd89a, #e9a13b);
+  border-color: transparent;
+  color: #120c04;
+  box-shadow: 0 4px 14px rgba(255,196,107,.28);
+}
+.dir-pick {
+  background: rgba(255, 255, 255, .04);
+  border-color: rgba(255, 196, 107, .16);
+  color: var(--text-soft);
+}
+.dir-pick:hover { border-color: rgba(255,196,107,.5); color: var(--text); }
+.dir-pick.on {
+  background: linear-gradient(180deg, #ffd89a, #e9a13b);
+  border-color: transparent;
+  color: #120c04;
+}
+.copy-btn {
+  background: rgba(255, 196, 107, .10);
+  color: var(--accent);
+}
+.copy-btn:hover { background: var(--accent); color: #120c04; }
+.copy-btn.copied { background: #1f8a4c; color: #fff; }
+.pc-demo {
+  background: linear-gradient(180deg, #ffd89a, #e9a13b);
+  color: #120c04;
+}
+.hproj-link {
+  background: rgba(255, 255, 255, .04);
+  border-color: rgba(255, 196, 107, .2);
+  color: var(--text-soft);
+}
+.hproj-link:hover { background: var(--accent); color: #120c04; border-color: transparent; }
+.hproj-link.primary {
+  background: linear-gradient(180deg, #ffd89a, #e9a13b);
+  color: #120c04;
+  border-color: transparent;
+}
+.hproj-link.primary:hover { filter: brightness(1.06); }
+.code-block {
+  background: rgba(0, 0, 0, .30);
+  border-color: rgba(255, 196, 107, .14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+}
+.article blockquote {
+  border-left-color: var(--accent);
+  background: rgba(255, 196, 107, .07);
+}
+.article table {
+  border-color: rgba(255, 196, 107, .16);
+}
+.article th { background: rgba(255, 255, 255, .035); }
+.article tr:hover td { background: rgba(255, 255, 255, .022); }
+.nav a { color: var(--text-soft); }
+.nav a:hover { color: var(--text); background: rgba(255, 196, 107, .10); }
+.nav a.active { color: var(--accent); background: rgba(255, 196, 107, .10); }
+.home-sec-eyebrow { color: var(--accent); letter-spacing: 2px; }
+.home-more { background: rgba(255,255,255,.04); border-color: rgba(255,196,107,.16); color: var(--text-soft); }
+.home-more:hover { color: var(--accent); border-color: rgba(255,196,107,.5); }
+
+/* ---- 昼面：白玻璃组件 + 深金描边 ---- */
+[data-theme="light"] .brand-mark {
+  background: linear-gradient(180deg, #a35f08, #8f5500);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px rgba(169,102,0,.24);
+}
+[data-theme="light"] .icon-btn {
+  background: rgba(255, 255, 255, .72);
+  border-color: rgba(169, 102, 0, .24);
+  color: var(--text);
+}
+[data-theme="light"] .icon-btn:hover {
+  border-color: rgba(169, 102, 0, .55);
+  color: #8f5500;
+  box-shadow: 0 4px 14px rgba(10,14,20,.10);
+}
+[data-theme="light"] .tag-chip,
+[data-theme="light"] .dir-chip,
+[data-theme="light"] .dir-pick {
+  background: rgba(255, 255, 255, .62);
+  border-color: rgba(169, 102, 0, .20);
+  color: var(--text-soft);
+}
+[data-theme="light"] .tag-chip:hover,
+[data-theme="light"] .dir-chip:hover,
+[data-theme="light"] .dir-pick:hover {
+  color: var(--text);
+  border-color: rgba(169, 102, 0, .5);
+}
 [data-theme="light"] .tag-chip.active,
 [data-theme="light"] .dir-chip.on,
-[data-theme="light"] .dir-pick.on,
-[data-theme="light"] .hproj-link.primary,
-[data-theme="light"] .hproj-link:hover,
-[data-theme="light"] .copy-btn:hover,
+[data-theme="light"] .dir-pick.on {
+  background: linear-gradient(180deg, #a35f08, #8f5500);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(169,102,0,.24);
+}
+[data-theme="light"] .copy-btn {
+  background: rgba(169, 102, 0, .10);
+  color: #8f5500;
+}
+[data-theme="light"] .copy-btn:hover { background: #8f5500; color: #fff; }
+[data-theme="light"] .pc-demo {
+  background: linear-gradient(180deg, #a35f08, #8f5500);
+  color: #ffffff;
+}
+[data-theme="light"] .hproj-link {
+  background: rgba(255, 255, 255, .62);
+  border-color: rgba(169, 102, 0, .22);
+  color: var(--text-soft);
+}
+[data-theme="light"] .hproj-link:hover { background: #8f5500; color: #fff; border-color: transparent; }
+[data-theme="light"] .hproj-link.primary {
+  background: linear-gradient(180deg, #a35f08, #8f5500);
+  color: #ffffff;
+  border-color: transparent;
+}
+[data-theme="light"] .code-block {
+  background: rgba(255, 255, 255, .70);
+  border-color: rgba(169, 102, 0, .16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+[data-theme="light"] .article blockquote {
+  background: rgba(169, 102, 0, .06);
+  border-left-color: #8f5500;
+}
+[data-theme="light"] .article table { border-color: rgba(169, 102, 0, .18); }
+[data-theme="light"] .article th { background: rgba(169, 102, 0, .05); }
+[data-theme="light"] .article tr:hover td { background: rgba(169, 102, 0, .035); }
+[data-theme="light"] .nav a:hover { background: rgba(169, 102, 0, .10); color: var(--text); }
+[data-theme="light"] .nav a.active { background: rgba(169, 102, 0, .12); color: #8f5500; }
+[data-theme="light"] .home-more {
+  background: rgba(255,255,255,.62);
+  border-color: rgba(169,102,0,.2);
+  color: var(--text-soft);
+}
+[data-theme="light"] .home-more:hover { color: #8f5500; border-color: rgba(169,102,0,.5); }
+/* 昼面：金底上要白字才够对比（金 #8f5500 对白 6.06:1，对深字只有 3.08:1） */
+[data-theme="light"] .btn-primary,
 [data-theme="light"] .lux-chip.on,
 [data-theme="light"] .lux-chip[aria-pressed="true"] {
   color: #ffffff;
 }
-
-/* ---------- .btn 之外：通用链接/强调色已有 --accent，自动变金 ---------- */
 
 /* ---------- 阅读进度条：赤金渐变 ---------- */
 .progress-bar {
