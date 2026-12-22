@@ -7,7 +7,7 @@
 <meta name="description" content="嵌入式 · 机器人 · 电机控制 — 7ruman 的技术笔记" />
 <link rel="stylesheet" href="assets/css/style.css?v=20" />
 <link rel="stylesheet" href="assets/css/lucian.css?v=4" />
-<link rel="stylesheet" href="assets/css/jarvis.css?v=4" />
+<link rel="stylesheet" href="assets/css/jarvis.css?v=5" />
 </head>
 <body class="home">
 
@@ -67,13 +67,15 @@
       </div>
     </div>
 
-    <!-- JARVIS 赤金 HUD 舞台：reactor 环 + 红色全息人形（与背景影像同源） -->
-    <div class="home-visual" id="stage" aria-label="JARVIS 全息钢铁侠人形">
+    <!-- JARVIS 赤金 HUD 舞台：reactor 环 + 高清 HUD 核心影像视频（与背景同源） -->
+    <div class="home-visual" id="stage" aria-label="JARVIS HUD 核心影像">
       <!-- JARVIS 赤金 reactor 环：4 圈嵌套，内芯呼吸（纯装饰） -->
       <div class="hero-reactor" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <!-- 红色全息人形：从 JARVIS 背景海报中抽出，半身像 + 胸口反应堆 -->
-      <img class="jarvis-figure" src="assets/media/jarvis-ironman.png"
-           alt="" aria-hidden="true" draggable="false" decoding="async" />
+      <!-- 高清 HUD 核心影像：仓库里的 bg-1080.mp4（含红色全息钢铁侠） -->
+      <video class="jarvis-figure" poster="assets/media/jarvis-bg-poster.jpg"
+             muted loop playsinline autoplay preload="metadata" disablepictureinpicture>
+        <source src="assets/media/jarvis-stage.mp4" type="video/mp4" />
+      </video>
     </div>
   </section>
 
@@ -112,6 +114,6 @@
 
 <script src="assets/js/theme.js?v=14"></script>
 <script src="assets/js/brandbot.js?v=14"></script>
-<script src="assets/js/home.js?v=3"></script>
+<script src="assets/js/home.js?v=4"></script>
 </body>
 </html>
